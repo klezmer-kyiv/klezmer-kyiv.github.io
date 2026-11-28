@@ -1,0 +1,62 @@
+score_pdf: /media/pdf/klezmer-music-score.pdf
+parts:
+- name_uk: Скрипка
+  name_en: Violin
+  file: /media/pdf/part-violin.pdf
+- name_uk: Кларнет
+  name_en: Clarinet (Bb)
+  file: ''
+- name_uk: Фортепіано
+  name_en: Piano
+  file: ''
+pieces:
+- title_uk: Абі гезунт
+  title_en: Abi Gezunt
+  plus: ''
+  minus: ''
+  start_page: 0
+- title_uk: Але брідер
+  title_en: Ale Brider
+  plus: ''
+  minus: ''
+  start_page: 0
+- title_uk: Лимончики
+  title_en: Limonchiki
+  plus: /media/audio/limonchiki-plus.mp3
+  minus: /media/audio/limonchiki-minus.mp3
+  start_page: 0
+- title_uk: '7.40'
+  title_en: '7.40'
+  plus: ''
+  minus: ''
+  start_page: 0
+- title_uk: Шереле
+  title_en: Sherele
+  plus: ''
+  minus: ''
+  start_page: 0
+- title_uk: Папіросн
+  title_en: Papirosn
+  plus: ''
+  minus: ''
+  start_page: 0
+- title_uk: Кісіневер булгар
+  title_en: Kisinever Bulgar
+  plus: ''
+  minus: ''
+  start_page: 0
+- title_uk: Varshaver Freylekhs
+  title_en: Varshaver Freylekhs
+  plus: ''
+  minus: ''
+  start_page: 0
+- title_uk: Одеса булгар
+  title_en: Odessa Bulgar
+  plus: /media/audio/odessa-bulgar-plus.mp3
+  minus: /media/audio/odessa-bulgar-minus.mp3
+  start_page: 0
+- title_uk: Happy Nigun
+  title_en: Happy Nigun
+  plus: /media/audio/happy-nigun-plus.mp3
+  minus: /media/audio/happy-nigun-minus.mp3
+  start_page: 0

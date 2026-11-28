@@ -1,0 +1,152 @@
+# Адмінка сайту (Pages CMS, app.pagescms.org). Після «Save» сайт оновлюється сам за 1–2 хвилини.
+media:
+  input: media
+  output: /media
+  rename: false
+
+content:
+  - name: collection
+    label: Збірка, твори й файли
+    type: file
+    path: content/collection.yml
+    fields:
+      - name: score_pdf
+        label: Повна збірка (PDF)
+        type: file
+        description: Партитура цілком. Щоб замінити — завантажте новий PDF тут. Сайт сам знайде, з якої сторінки починається кожен твір.
+        options:
+          extensions: [pdf]
+      - name: parts
+        label: Партії окремо
+        type: object
+        list: true
+        description: Окремі PDF для кожного інструмента. Порожній файл — кнопка на сайті не показується.
+        fields:
+          - name: name_uk
+            label: Назва інструмента (укр.)
+            type: string
+          - name: name_en
+            label: Назва інструмента (англ.)
+            type: string
+          - name: file
+            label: Файл партії (PDF)
+            type: file
+            options:
+              extensions: [pdf]
+      - name: pieces
+        label: Твори (порядок як у збірці)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title_uk}"
+        description: Перетягуйте, щоб змінити порядок. Номери на сайті ставляться самі.
+        fields:
+          - name: title_uk
+            label: Назва (укр.)
+            type: string
+            required: true
+          - name: title_en
+            label: Назва (англ.)
+            type: string
+          - name: plus
+            label: Запис «плюс» (mp3)
+            type: file
+            description: Повне звучання ансамблю.
+            options:
+              extensions: [mp3, m4a]
+          - name: minus
+            label: Мінусовка (mp3)
+            type: file
+            description: Супровід для гри разом.
+            options:
+              extensions: [mp3, m4a]
+          - name: start_page
+            label: Сторінка в збірці, де починається твір
+            type: number
+            description: 0 — визначити автоматично. Вкажіть число, лише якщо кнопка «Ноти» відкриває не ту сторінку.
+            options:
+              min: 0
+
+  - name: site
+    label: Тексти сайту
+    type: file
+    path: content/site.yml
+    fields:
+      - name: title_uk
+        label: Назва (укр.)
+        type: string
+      - name: subtitle_uk
+        label: Підзаголовок (укр.)
+        type: string
+      - name: ensemble_uk
+        label: Склад ансамблю (укр.)
+        type: string
+      - name: intro_uk
+        label: Вступна стаття (укр.)
+        type: rich-text
+        description: Абзаци розділяйте порожнім рядком. Заголовки не потрібні.
+        options:
+          format: markdown
+          media: false
+      - name: author_uk
+        label: Ім'я (укр.)
+        type: string
+      - name: author_role_uk
+        label: Підпис під ім'ям (укр.)
+        type: string
+      - name: title_en
+        label: Назва (англ.)
+        type: string
+      - name: subtitle_en
+        label: Підзаголовок (англ.)
+        type: string
+      - name: ensemble_en
+        label: Склад ансамблю (англ.)
+        type: string
+      - name: intro_en
+        label: Вступна стаття (англ.)
+        type: rich-text
+        description: Поки порожньо — на англійській сторінці показується український текст.
+        options:
+          format: markdown
+          media: false
+      - name: author_en
+        label: Ім'я (англ.)
+        type: string
+      - name: author_role_en
+        label: Підпис під ім'ям (англ.)
+        type: string
+      - name: email
+        label: Пошта для замовлення друкованої збірки
+        type: string
+        description: Порожньо — блок «Друкована збірка» не показується.
+      - name: cover
+        label: Обкладинка
+        type: image
+        description: Верхня частина (картина) стає фоном першого екрана.
+      - name: painting_credit_uk
+        label: Автор і назва картини (укр.)
+        type: string
+      - name: painting_credit_en
+        label: Автор і назва картини (англ.)
+        type: string
+      - name: grant_logo
+        label: Логотип грантодавця
+        type: image
+      - name: grant_text_uk
+        label: Текст про підтримку (укр.)
+        type: rich-text
+        options:
+          format: markdown
+          media: false
+      - name: grant_text_en
+        label: Текст про підтримку (англ.)
+        type: rich-text
+        options:
+          format: markdown
+          media: false
+
+settings:
+  content:
+    merge: true
