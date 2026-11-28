@@ -13,14 +13,16 @@ content:
       - name: score_pdf
         label: Повна збірка (PDF)
         type: file
-        description: Партитура цілком. Щоб замінити — завантажте новий PDF тут. Сайт сам знайде, з якої сторінки починається кожен твір.
+        description: Партитура цілком. Сайт сам знайде, з якої сторінки починається кожен твір. Адмінка приймає файли до 3 МБ — більші надсилайте Руді.
         options:
           extensions: [pdf]
       - name: parts
         label: Партії окремо
         type: object
-        list: true
-        description: Окремі PDF для кожного інструмента. Порожній файл — кнопка на сайті не показується.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name_uk}"
         fields:
           - name: name_uk
             label: Назва інструмента (укр.)
@@ -34,13 +36,12 @@ content:
             options:
               extensions: [pdf]
       - name: pieces
-        label: Твори (порядок як у збірці)
+        label: Твори (порядок як у збірці — перетягуйте)
         type: object
         list:
           collapsible:
             collapsed: true
             summary: "{fields.title_uk}"
-        description: Перетягуйте, щоб змінити порядок. Номери на сайті ставляться самі.
         fields:
           - name: title_uk
             label: Назва (укр.)
@@ -52,13 +53,13 @@ content:
           - name: plus
             label: Запис «плюс» (mp3)
             type: file
-            description: Повне звучання ансамблю.
+            description: Повне звучання ансамблю. Файли до 3 МБ; більші — надсилайте Руді.
             options:
               extensions: [mp3, m4a]
           - name: minus
             label: Мінусовка (mp3)
             type: file
-            description: Супровід для гри разом.
+            description: Супровід для гри разом. Файли до 3 МБ; більші — надсилайте Руді.
             options:
               extensions: [mp3, m4a]
           - name: start_page
