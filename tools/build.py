@@ -162,14 +162,15 @@ def hero_images(cover_path):
     """Верх обкладинки (картина) → hero-*.webp; OG 1200×630 для обох мов."""
     im = Image.open(cover_path).convert("RGB")
     W, H = im.size
-    paint = im.crop((0, 0, W, int(H * 0.54)))  # картина до сірої смуги
+    paint = im.crop((0, 0, W, int(H * 0.465)))  # картина ВИЩЕ надрукованої назви (назва на обкладинці з ~47% висоти)
     os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
-    out = {}
-    for w in (1600, 900):
+    out = {"srcset": []}
+    for w in sorted({min(W, 1600), 900}, reverse=True):
         r = paint.resize((w, round(paint.height * w / paint.width)), Image.LANCZOS) if w < paint.width else paint
         fn = f"/img/hero-{w}.webp"
-        r.save(os.path.join(OUT, fn.lstrip("/")), "WEBP", quality=82, method=6)
-        out[w] = fn
+        r.save(os.path.join(OUT, fn.lstrip("/")), "WEBP", quality=84, method=6)
+        out["srcset"].append(f"{fn} {w}w")
+        out["sm" if w == 900 else "lg"] = fn
     out["ratio"] = round(paint.height / paint.width, 4)
     # обкладинка цілком (для блоку «Збірка»)
     c = im.resize((700, round(H * 700 / W)), Image.LANCZOS)
@@ -197,9 +198,14 @@ def md(text):
     text = (text or "").strip()
     if not text:
         return ""
-    if re.search(r"<p[\s>]", text):
-        return text
-    return markdown.markdown(text, extensions=["nl2br"], output_format="html")
+    h = text if re.search(r"<p[\s>]", text) else markdown.markdown(text, extensions=["nl2br"], output_format="html")
+    return typo(h)
+
+
+def typo(s):
+    s = re.sub(r"(?<=\w)'(?=\w)", "\u2019", s)  # пов'язане -> пов’язане
+    s = re.sub(r"(?:(?<=^)|(?<=[\s(«>\u00a0]))([вузіїйаояВУЗІЇЙАОЯ])\s", "\\1\u00a0", s)  # «в Києві» не розриваємо
+    return s
 
 
 T = {
@@ -226,6 +232,11 @@ T = {
         "painting": "Картина на обкладинці",
         "skip": "До змісту", "player": "Програвач", "mb": "МБ",
         "now": "Зараз звучить", "more": "Читати повністю", "less": "Згорнути",
+        "menu": "Меню", "soon_both": "ноти й запис — у роботі", "dl_draft": "Збірка — робоча версія", "draft": "Робоча версія",
+        "of_pieces": "з", "pieces_w": "творів", "part_soon": "готується", "score_group": "Твори в нотах",
+        "status": "У нотах: {n} з {t} · Записів: {a} з {t} · Оновлено {d}",
+        "intro_note": "",
+        "desc": "Нотна збірка «{title} {subtitle}» {ens}. Упорядник — {author}. Слухати, гортати ноти й завантажувати — безкоштовно.",
     },
     "en": {
         "lang_name": "English", "other": "uk", "other_label": "UA", "other_href": "/",
@@ -250,6 +261,11 @@ T = {
         "painting": "Cover painting",
         "skip": "Skip to content", "player": "Player", "mb": "MB",
         "now": "Now playing", "more": "Read in full", "less": "Show less",
+        "menu": "Menu", "soon_both": "score and recording in progress", "dl_draft": "Collection — working version", "draft": "Working version",
+        "of_pieces": "of", "pieces_w": "pieces", "part_soon": "in preparation", "score_group": "Pieces in the score",
+        "status": "In the score: {n} of {t} · Recordings: {a} of {t} · Updated {d}",
+        "intro_note": "The English introduction is in preparation. Below is the original Ukrainian text.",
+        "desc": "Sheet music collection “{title} {subtitle}” {ens}. Compiled by {author}. Listen, browse the score and download for free.",
     },
 }
 
@@ -311,10 +327,18 @@ def main():
 
     parts = []
     for part in coll.get("parts") or []:
-        f = local((part or {}).get("file"))
+        part = part or {}
+        if not (part.get("name_uk") or part.get("name_en")):
+            continue
+        f = local(part.get("file"))
+        x = {"name_uk": part.get("name_uk") or part.get("name_en"), "name_en": part.get("name_en") or part.get("name_uk"), "soon": not f}
         if f:
-            parts.append({"name_uk": part.get("name_uk") or part.get("name_en"), "name_en": part.get("name_en") or part.get("name_uk"),
-                          "url": part["file"], "mb": mb(f), "pages": pymupdf.open(f).page_count})
+            x.update(url=part["file"], mb=mb(f), pages=pymupdf.open(f).page_count)
+        parts.append(x)
+    status = {"total": len(pieces), "notes": sum(1 for p in pieces if p["start"]),
+              "audio": sum(1 for p in pieces if p["plus"] or p["minus"]),
+              "date": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).strftime("%d.%m.%Y")}
+    status["complete"] = status["notes"] == status["total"] and status["audio"] == status["total"]
 
     imgs = hero_images(local(site.get("cover")) or os.path.join(ROOT, "media", "img", "cover.png"))
     grant_logo = site.get("grant_logo") if local(site.get("grant_logo")) else ""
@@ -343,10 +367,14 @@ def main():
                         "minus": p["minus"]["url"] if p["minus"] else None} for p in pieces],
             "score": {"pages": score["pages"], "ratio": score["ratio"]} if score else None,
         }
+        alt = "en" if lang == "uk" else "uk"
+        A = lambda k: (site.get(f"{k}_{alt}") or "")  # noqa: E731
         ctx = {
+            "status": status, "alt_lang": alt, "alt_title": A("title"), "alt_subtitle": A("subtitle"), "alt_ensemble": A("ensemble"),
+            "desc": T[lang]["desc"].format(title=L("title"), subtitle=L("subtitle"), ens=L("ensemble"), author=L("author")),
             "lang": lang, "t": T[lang], "site_url": SITE_URL, "build": BUILD,
             "path": "/" if lang == "uk" else "/en/",
-            "title": L("title"), "subtitle": L("subtitle"), "ensemble": L("ensemble"),
+            "title": typo(L("title")), "subtitle": typo(L("subtitle")), "ensemble": typo(L("ensemble")),
             "author": L("author"), "author_role": L("author_role"),
             # англ. тексту ще нема → показуємо український з lang="uk", щоб сторінка не була порожньою
             "intro": md((site.get(f"intro_{lang}") or "").strip() or site.get("intro_uk") or ""),

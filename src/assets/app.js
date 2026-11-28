@@ -221,6 +221,15 @@
     }));
   });
   mpPlay.addEventListener("click", () => toggle(S.i));
+  // «Слухати» в герої: одразу грає перший твір із записом
+  const listen = $("[data-listen]");
+  const firstAudio = D.pieces.findIndex((p) => p.plus || p.minus);
+  if (listen && firstAudio >= 0) listen.addEventListener("click", (e) => {
+    e.preventDefault();
+    const row = $(`.pc[data-i="${firstAudio}"]`);
+    if (row) row.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    if (S.i !== firstAudio || cur().paused) play(firstAudio);
+  });
   $$("#mpSeg button").forEach((s) => s.addEventListener("click", () => setMode(s.dataset.mode)));
   $("#mpClose").addEventListener("click", () => {
     pause(); mp.classList.remove("is-on"); document.body.classList.remove("has-mp");
