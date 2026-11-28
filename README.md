@@ -1,6 +1,6 @@
 # Клезмерська музика в сучасному Києві
 
-Сайт нотної збірки: https://klezmer-kyiv.github.io (укр) · https://klezmer-kyiv.github.io/en/ (англ)
+Сайт нотної збірки: https://klezmer.pp.ua (укр) · https://klezmer.pp.ua/en/ (англ)
 
 - Зміст — `content/site.yml` (тексти) і `content/collection.yml` (твори, PDF, партії, mp3). Редагується в адмінці Pages CMS.
 - Файли — `media/`.

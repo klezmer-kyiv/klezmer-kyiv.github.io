@@ -15,7 +15,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_site")
 CACHE = os.path.join(ROOT, "_cache")
-SITE_URL = os.environ.get("SITE_URL", "https://klezmer-kyiv.github.io").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://klezmer.pp.ua").rstrip("/")
 BUILD = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M")
 
 
