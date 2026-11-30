@@ -51,7 +51,7 @@ SOCIAL_IMAGE_SIZE_PX = (1200, 630)  # картинка для посилань �
 WEBP_QUALITY = 84
 
 # ---------- форма зв'язку ----------
-# FormSubmit пересилає повідомлення з форми на пошту без власного сервера.
-# Перше надсилання на нову адресу потребує одноразового підтвердження з листа.
-CONTACT_FORM_ENDPOINT = "https://formsubmit.co/{email}"
-CONTACT_FORM_AJAX_ENDPOINT = "https://formsubmit.co/ajax/{email}"
+# Web3Forms пересилає повідомлення з форми на пошту без власного сервера.
+# Потрібен ключ форми (content/site.yml, contact_form_key): його безкоштовно видають на web3forms.com
+# на пошту отримувача. Без ключа форма відкриває поштову програму відвідувача з готовим листом.
+CONTACT_FORM_ENDPOINT = "https://api.web3forms.com/submit"

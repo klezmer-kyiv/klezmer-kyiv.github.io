@@ -115,8 +115,8 @@
 .form__status[data-kind="success"] {
   color: #2f6b3a;
 }
-.form__status[data-kind="error"] {
-  color: #a3301c;
+.form__status[data-kind="note"] {
+  color: var(--p-ink);
 }
 
 /* ---------- вихідні дані та підтримка ---------- */

@@ -82,7 +82,7 @@ uk:
   form_send: Надіслати
   form_sending: Надсилаємо…
   form_sent: Дякуємо! Повідомлення надіслано — відповімо на вказану пошту.
-  form_failed: "Не вдалося надіслати. Напишіть, будь ласка, напряму на пошту."
+  form_mail_app: Відкриваємо вашу поштову програму з готовим листом — лишилось натиснути «Надіслати».
   form_subject: Повідомлення з сайту збірки «Клезмерська музика в сучасному Києві»
 
   # вихідні дані й підтримка
@@ -162,7 +162,7 @@ en:
   form_send: Send
   form_sending: Sending…
   form_sent: Thank you! Your message has been sent — we will reply to the email you provided.
-  form_failed: "The message could not be sent. Please write directly by email."
+  form_mail_app: Opening your mail app with the message ready — just press “Send”.
   form_subject: Message from the “Klezmer Music in Contemporary Kyiv” website
 
   colophon_kicker: Edition
