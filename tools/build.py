@@ -102,15 +102,25 @@ def norm(s):
 
 
 def detect_starts(doc):
-    """Сторінки, де починається твір: повні назви інструментів + рядок «N. Назва». → [(сторінка, номер, назва)]"""
+    """Сторінки, де починається твір у партитурі: повні назви інструментів (Violin, Piano) поруч зі
+    скороченими (Vln.) і рядок із назвою. → [(сторінка, 0, рядок)] — кожен рядок сторінки як кандидат назви."""
     found = []
     for i, page in enumerate(doc):
         t = page.get_text()
-        if re.search(r"\bViolin\b", t) and re.search(r"\bPiano\b", t):
-            m = START_RE.search(t)
-            if m:
-                found.append((i + 1, int(m.group(1)), m.group(2).strip()))
+        if re.search(r"\bViolin\b", t) and re.search(r"\bPiano\b", t) and re.search(r"\bVln\b", t):
+            for line in t.splitlines():
+                if re.search(r"[A-Za-zА-Яа-яІіЇїЄє]{3}|\d\.\d", line):
+                    found.append((i + 1, 0, line.strip()))
     return found
+
+
+def score_last_page(doc):
+    """Остання сторінка партитури: далі йдуть партії, де немає скорочених назв інструментів (Vln.)."""
+    last = 0
+    for i, page in enumerate(doc):
+        if re.search(r"\bVln\b", page.get_text()):
+            last = i + 1
+    return last or doc.page_count
 
 
 def match_starts(pieces_raw, found):
@@ -124,7 +134,7 @@ def match_starts(pieces_raw, found):
             pairs.append((score, pi, fi))
     res, used_p, used_f = {}, set(), set()
     for score, pi, fi in sorted(pairs, reverse=True):
-        if score < 0.72 or pi in used_p or fi in used_f:
+        if score < 0.78 or pi in used_p or fi in used_f:
             continue
         res[pi] = found[fi][0]; used_p.add(pi); used_f.add(fi)
     if not res and found and len(found) == len(pieces_raw):  # назв не впізнали зовсім — за номером
@@ -290,8 +300,8 @@ def main():
         h = sha1(pdf)
         pages, ratio = render_pages(doc, h)
         found = detect_starts(doc)
-        score = {"url": coll["score_pdf"], "mb": mb(pdf), "pages": pages, "n": len(pages), "ratio": ratio}
-        log(f"збірка: {len(pages)} стор., у PDF знайдено творів: {len(found)} → " + ", ".join(f"{t} (с.{pg})" for pg, _, t in found))
+        score = {"url": coll["score_pdf"], "mb": mb(pdf), "pages": pages, "n": len(pages), "ratio": ratio, "last": score_last_page(doc)}
+        log(f"збірка: {len(pages)} стор., партитура до с. {score['last']}")
     else:
         log("УВАГА: немає PDF збірки")
 
@@ -320,7 +330,7 @@ def main():
     if score:
         known = sorted([p for p in pieces if p["start"]], key=lambda x: x["start"])
         for a, b in zip(known, known[1:] + [None]):
-            a["end"] = (b["start"] - 1) if b else score["n"]
+            a["end"] = (b["start"] - 1) if b else score["last"]
     for p in pieces:
         p["dur_s"] = fmt_dur(p["dur"]) if p["dur"] else ""
         p["pages_n"] = (p["end"] - p["start"] + 1) if p["start"] and p["end"] else 0

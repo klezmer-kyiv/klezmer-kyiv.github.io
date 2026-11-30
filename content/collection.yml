@@ -1,62 +1,69 @@
-score_pdf: /media/pdf/klezmer-music-score.pdf
+score_pdf: /media/pdf/klezmer-music-in-contemporary-kyiv.pdf
 parts:
 - name_uk: Скрипка
   name_en: Violin
-  file: /media/pdf/part-violin.pdf
-- name_uk: Кларнет
-  name_en: Clarinet (Bb)
-  file: ''
-- name_uk: Фортепіано
-  name_en: Piano
-  file: ''
+  file: /media/pdf/klezmer-kyiv-violin.pdf
+- name_uk: Кларнет in B♭
+  name_en: Clarinet in B♭
+  file: /media/pdf/klezmer-kyiv-clarinet-bb.pdf
 pieces:
-- title_uk: Абі гезунт
-  title_en: Abi Gezunt
-  plus: ''
-  minus: ''
-  start_page: 0
 - title_uk: Але брідер
   title_en: Ale Brider
-  plus: ''
-  minus: ''
+  arranger: Artem Burbyha & Anzhelika Shtemanetian
+  plus: /media/audio/ale-brider-plus.mp3
+  minus: /media/audio/ale-brider-minus.mp3
   start_page: 0
 - title_uk: Лимончики
   title_en: Limonchiki
+  arranger: Solomia Aleksandrova
   plus: /media/audio/limonchiki-plus.mp3
   minus: /media/audio/limonchiki-minus.mp3
   start_page: 0
-- title_uk: '7.40'
-  title_en: '7.40'
-  plus: ''
-  minus: ''
-  start_page: 0
-- title_uk: Шереле
-  title_en: Sherele
-  plus: ''
-  minus: ''
-  start_page: 0
-- title_uk: Папіросн
-  title_en: Papirosn
-  plus: ''
-  minus: ''
-  start_page: 0
-- title_uk: Кісіневер булгар
-  title_en: Kisinever Bulgar
-  plus: ''
-  minus: ''
-  start_page: 0
-- title_uk: Varshaver Freylekhs
-  title_en: Varshaver Freylekhs
-  plus: ''
-  minus: ''
-  start_page: 0
 - title_uk: Одеса булгар
   title_en: Odessa Bulgar
+  arranger: Solomia Aleksandrova
   plus: /media/audio/odessa-bulgar-plus.mp3
   minus: /media/audio/odessa-bulgar-minus.mp3
   start_page: 0
+- title_uk: Шереле
+  title_en: Sherele
+  arranger: Yevheniia Serhiienko
+  plus: /media/audio/sherele-plus.mp3
+  minus: /media/audio/sherele-minus.mp3
+  start_page: 0
 - title_uk: Happy Nigun
-  title_en: Happy Nigun
+  title_en: The Happy Nigun
+  arranger: Yaroslav Kis'
   plus: /media/audio/happy-nigun-plus.mp3
   minus: /media/audio/happy-nigun-minus.mp3
+  start_page: 0
+- title_uk: '7.40'
+  title_en: '7.40'
+  arranger: Mykhailo Tarasiuk, Polina Marchenko
+  plus: /media/audio/7-40-plus.mp3
+  minus: /media/audio/7-40-minus.mp3
+  start_page: 0
+- title_uk: Кісіневер булгар
+  title_en: Kisinever Bulgar
+  arranger: Hanna Zinkovska
+  plus: /media/audio/kisinever-bulgar-plus.mp3
+  minus: /media/audio/kisinever-bulgar-minus.mp3
+  start_page: 0
+- title_uk: Абі гезунт
+  title_en: Abi Gezunt
+  arranger: Artem Burbyha
+  plus: /media/audio/abi-gezunt-plus.mp3
+  minus: /media/audio/abi-gezunt-minus.mp3
+  start_page: 0
+- title_uk: Varshaver Freylekhs
+  title_en: Varshaver Freylekhs
+  arranger: Ivan Leontenko
+  plus: /media/audio/varshaver-freylekhs-plus.mp3
+  minus: /media/audio/varshaver-freylekhs-minus.mp3
+  start_page: 0
+- title_uk: Танго Папіросн (Скочне)
+  title_en: Tango Papirosn (Skochne)
+  arranger: Artem Burbyha
+  plus: /media/audio/tango-papirosn-plus.mp3
+  minus: /media/audio/tango-papirosn-minus.mp3
   start_page: 0

@@ -3,58 +3,81 @@ subtitle_uk: в сучасному Києві
 ensemble_uk: для камерного ансамблю (скрипка, кларнет, фортепіано)
 title_en: Klezmer Music
 subtitle_en: in Contemporary Kyiv
-ensemble_en: for Chamber Ensemble (Violin, Clarinet (Bb) and Piano)
+ensemble_en: for Chamber Ensemble (Violin, Clarinet (B♭) and Piano)
+annotation_uk: |-
+  Нотна збірка презентує десять камерно-ансамблевих обробок та аранжувань традиційних клезмерських мелодій для скрипки, кларнета in B♭ і фортепіано, створених студентами КМАМ ім. Р. Глієра в класі з предмету «Основи комп'ютерного аранжування» викладача Тучинської Т. І.
+
+  Збірка містить партитуру та окремі інструментальні партії скрипки й кларнета in B♭. Адресована студентам і викладачам мистецьких закладів вищої освіти, виконавцям камерних ансамблів, а також усім шанувальникам єврейської музичної культури України.
+annotation_en: |-
+  This music collection presents ten chamber ensemble arrangements and adaptations of traditional klezmer melodies for violin, clarinet in B♭, and piano, created by students of the R. Glier Kyiv Municipal Academy of Music as part of the course Fundamentals of Computer-Assisted Arranging, taught by T. I. Tuchynska.
+
+  The collection includes full scores and separate violin and clarinet in B♭ parts. It is intended for students and teachers at higher music education institutions, chamber ensemble performers, and all those interested in the Jewish musical culture of Ukraine.
+intro_uk: |-
+  Клезмерська музика — одна з найживіших і найвиразніших складових музичної культури східноєвропейського єврейства. Вона формувалася протягом століть у середовищі професійних єврейських музикантів — клезморим, які супроводжували весілля, свята, танці та різні події громадського життя. Її звучання нерозривно пов'язане з культурою ашкеназьких євреїв, мовою їдиш, живим усним музикуванням і багатою атмосферою міст та містечок Центральної та Східної Європи.
+
+  У цій музиці вражає насамперед надзвичайна інтонаційна виразність, вільний мелодичний подих, ритмічна гнучкість і жива характерна енергія, яка зберегла власний упізнаваний характер.
+
+  Особливу роль у клезмерському звучанні здавна відігравали скрипка та кларнет — інструменти, які вміють передавати живу інтонацію, співочі звороти, гнучкі мелізми та тонкі відтінки людського голосу. З часом склад ансамблів змінювався, збагачуючись цимбалами, контрабасом, віолончеллю, духовими, фортепіано й акордеоном, і саме ця інструментальна відкритість дала поштовх живому ансамблевому діалогу.
+
+  Київ посідає в історії єврейської музичної культури особливе місце. Його багатошарова історія, у якій перепліталися долі різних спільнот, створила міцне підґрунтя для розвитку виразної музичної традиції. Сьогодні інтерес до клезмерської музики в Києві є частиною глибшого осмислення культурної спадщини, повернення історичної пам'яті та пошуку способів, як ця музика може звучати в сучасному житті.
+
+  Важливою віхою цього процесу став Kyiv Klezmer Festival — міжнародний фестиваль сучасної клезмерської музики та єврейської культури, започаткований у 2018 році. Концерти на Контрактовій площі та інших майданчиках Києва збирали українських і закордонних музикантів, відкривали цю музику широкій публіці та показували її як органічну частину багатокультурної спадщини України. Після початку повномасштабного вторгнення 2022 року фестивальне життя фактично зупинилося, а можливостей для регулярних подібних зустрічей стало значно менше. Та сама музика нікуди не зникла — бажання берегти її присутність у Києві просто знайшло інші шляхи.
+
+  Одним із таких живих продовжень стала студентська ініціатива Glier Klezmer Band у Київській муніципальній академії музики ім. Р. М. Глієра. Вона народилася не за чиєюсь вказівкою, а з власного прагнення студентів грати клезмерську музику, прислухатися до її природи, збирати репертуар і виходити з ним до слухачів. Для учасників ансамблю це був спосіб вийти за межі звичного академічного репертуару, відчути іншу логіку фрази, навчитися чути одне одного в ансамблі та знайти сміливість у живій артикуляції й імпровізації — часто через уважне вслуховування у старі записи та пошук власного звучання.
+
+  Прагнення молодих музикантів знову робити клезмерську музику частиною київського життя перегукується з тим духом спільності, який колись об'єднував людей навколо Kyiv Klezmer Festival, тільки тепер воно тримається на живій енергії студентського середовища та самих виконавців. Частина п'єс із цієї збірки вже звучала на концертах Glier Klezmer Band, тож видання зберігає не лише нотний текст, а й реальний досвід сцени — музику, яка вже встигла зажити в руках ансамблю й знайти відгук у слухачів.
+
+  Ця збірка задумана насамперед для того, щоб популяризувати клезмерську музику й показати її як живу традицію, відкриту до нового прочитання. Склад тріо обраний не випадково: зібрати камерний ансамбль із трьох виконавців значно простіше, ніж великий клезмерський склад, а отже — до цієї музики може долучитися більше музикантів, репетирувати частіше й сміливіше виходити до публіки. У збірці зібрано твори різного походження: традиційні награвання, пісенні мелодії, танці та композиції, пов'язані з єврейською міською культурою — частина з них добре знайома за записами й практикою XX століття, а частина прийшла з ширшого кола популярної єврейської музики, яка органічно поєдналася з клезмерським виконавством.
+
+  Збірка розрахована на ансамбль скрипки, кларнета та фортепіано, але у більшості творів фактура дозволяє замінити фортепіано на акордеон або використати його як повноцінну альтернативу. Готуючи ноти, ми хотіли зберегти характер і жвавість кожної мелодії, але водночас дати їй сучасне камерне дихання — щоб інструменти не просто дублювали одне одного, а вели живий діалог: сходилися в унісон чи октаву, передавали фрази, створювали поліфонічні переплетення, поєднували протяжні наспіви з рухливим ритмом, танцювальними фігурами та контрастами фактури. Це не було дослівне копіювання одного історичного складу — важливіше було поєднати традиційну інтонацію й пульс із сучасною ансамблевою культурою, щоб виконавці мали простір для власного прочитання водночас із детальною і зрозумілою нотацією всіх особливостей традиційного виконання.
+
+  Окремою радістю і важливою частиною цієї праці стала робота зі студентами. Кожен твір пройшов через уважну, по-справжньому зацікавлену роботу студентів — вони багато й старанно працювали над кожною п'єсою, вникали в її характер, шукали точні фактурні та ансамблеві рішення, доводили нотний текст до ладу. Під моїм керівництвом ми разом визначали підходи до викладу, працювали над фактурою, готували та редагували ноти. Для студентів це був цінний живий досвід дотику до традиції та спроба власного аранжувального голосу, у якому давня музика звучить сучасно й по-справжньому.
+
+  Хочеться вірити, що ця збірка стане в пригоді студентам, викладачам, камерним ансамблям і всім, кому близька клезмерська музика — не лише як готовий репертуар, а як запрошення прислухатися глибше, шукати власні інтонації та сміливо творити далі. Адже берегти традицію — це не лише знати, якою вона була, а й грати її сьогодні, збирати однодумців і поширювати клезмерську традицію.
+intro_en: |-
+  Klezmer music is one of the most vibrant and expressive parts of the musical culture of East European Jewry. It took shape over centuries among professional Jewish musicians — klezmorim — who played at weddings, holidays, dances and all kinds of community events. Its sound is inseparable from the culture of Ashkenazi Jews, the Yiddish language, a living tradition of music-making by ear, and the rich atmosphere of the cities and shtetls of Central and Eastern Europe.
+
+  What strikes one first in this music is its extraordinary expressiveness of intonation, its free melodic breath, its rhythmic flexibility and a lively, distinctive energy that has kept a recognisable character of its own.
+
+  The violin and the clarinet have long played a special role in the klezmer sound — instruments able to convey living intonation, song-like turns of phrase, supple melismas and the subtle shades of the human voice. Over time the make-up of the ensembles changed, enriched by the tsimbl, double bass, cello, wind instruments, piano and accordion, and it was this openness to different instruments that gave rise to a living ensemble dialogue.
+
+  Kyiv holds a special place in the history of Jewish musical culture. Its many-layered history, in which the fates of different communities were intertwined, laid a solid foundation for a distinctive musical tradition. Today, interest in klezmer music in Kyiv is part of a deeper rethinking of cultural heritage, of the return of historical memory, and of the search for ways in which this music can sound in contemporary life.
+
+  An important milestone in this process was the Kyiv Klezmer Festival — an international festival of contemporary klezmer music and Jewish culture, founded in 2018. Concerts on Kontraktova Square and at other venues across Kyiv brought together Ukrainian and international musicians, opened this music to a wide audience and presented it as an organic part of Ukraine’s multicultural heritage. After the full-scale invasion began in 2022, festival life effectively came to a halt, and opportunities for regular gatherings of this kind became far fewer. Yet the music itself has not gone anywhere — the wish to keep it present in Kyiv has simply found other paths.
+
+  One such living continuation is the Glier Klezmer Band, a student initiative at the R. Glier Kyiv Municipal Academy of Music. It was born not at anyone’s instruction but out of the students’ own desire to play klezmer music, to listen closely to its nature, to build a repertoire and to bring it to listeners. For the members of the ensemble it was a way to step beyond the familiar academic repertoire, to feel a different logic of phrasing, to learn to hear one another in an ensemble and to find boldness in lively articulation and improvisation — often by listening attentively to old recordings and searching for a sound of their own.
+
+  The young musicians’ wish to make klezmer music part of Kyiv life once again echoes the spirit of togetherness that once united people around the Kyiv Klezmer Festival, only now it rests on the living energy of the student community and of the performers themselves. Some of the pieces in this collection have already been heard at Glier Klezmer Band concerts, so the edition preserves not only the musical text but also real stage experience — music that has already come to life in the hands of the ensemble and found a response among listeners.
+
+  This collection was conceived above all to popularise klezmer music and to show it as a living tradition, open to new readings. The trio format was not chosen by chance: a chamber ensemble of three performers is much easier to put together than a large klezmer band, which means that more musicians can take up this music, rehearse more often and step out before an audience with greater confidence. The collection brings together pieces of varied origin: traditional tunes, song melodies, dances and compositions connected with Jewish urban culture — some of them well known from the recordings and performance practice of the twentieth century, others drawn from the wider circle of popular Jewish music that blended naturally with klezmer performance.
+
+  The collection is written for an ensemble of violin, clarinet and piano, but in most pieces the texture allows the piano to be replaced by an accordion, or the accordion to be used as a fully fledged alternative. In preparing the scores we wanted to preserve the character and liveliness of every melody while giving it a contemporary chamber breath — so that the instruments would not merely double one another but carry on a living dialogue: meeting in unison or at the octave, passing phrases to each other, weaving polyphonic lines, combining long-drawn melodies with lively rhythm, dance figures and contrasts of texture. This was not a literal copy of any one historical line-up — it mattered more to combine traditional intonation and pulse with contemporary ensemble culture, so that performers have room for their own reading alongside detailed and clear notation of all the features of traditional performance.
+
+  A particular joy, and an important part of this undertaking, was the work with students. Every piece went through careful, genuinely engaged work by the students — they worked long and diligently on each one, entered into its character, looked for precise textural and ensemble solutions, and brought the musical text into good order. Under my guidance we worked out together the approaches to the setting, worked on the texture, and prepared and edited the scores. For the students this was a valuable, hands-on encounter with the tradition and a first attempt at an arranger’s voice of their own, in which old music sounds contemporary and true.
+
+  I would like to believe that this collection will prove useful to students, teachers, chamber ensembles and everyone who feels close to klezmer music — not only as ready-made repertoire, but as an invitation to listen more deeply, to look for one’s own intonations and to go on creating boldly. For to preserve a tradition is not only to know what it once was, but to play it today, to gather like-minded people and to pass the klezmer tradition on.
 author_uk: Тетяна Тучинська
-author_role_uk: Упорядник збірки
+author_role_uk: Упорядник збірки, канд. мист., доцент КМАМ ім. Р. Глієра
 author_en: Tetiana Tuchynska
-author_role_en: Compiler
-intro_uk: |
-  Клезмерська музика — одна з найвиразніших складових музичної культури східноєвропейського єврейства. Вона формувалася протягом століть у середовищі професійних єврейських музикантів — клезморим, які супроводжували весільні церемонії, святкові процесії, танці та інші події громадського життя. Її звучання нерозривно пов'язане з культурою ашкеназьких євреїв, мовою їдиш, традиціями усного музикування та музичним середовищем міст і містечок Центральної та Східної Європи.
-
-  Особливістю клезмерської музики є її надзвичайна інтонаційна виразність, свобода мелодичного розвитку, ритмічна гнучкість та здатність передавати широкий спектр людських почуттів — від піднесеної радості й танцювального запалу до ліричної зосередженості, ностальгії та щемливого смутку. Її музична мова формувалася на перетині різних культурних впливів, зберігши водночас виразну самобутність.
-
-  Важливу роль у формуванні клезмерського звучання відіграли скрипка та кларнет — інструменти, здатні відтворювати характерну мовленнєву інтонацію, вокальні звороти, гнучкі мелізми й емоційну виразність людського голосу. У різні історичні періоди склад клезмерських ансамблів змінювався, включаючи цимбали, контрабас, віолончель, духові інструменти, фортепіано та акордеон. Саме ця інструментальна різноманітність відкрила широкі можливості для розвитку ансамблевого музикування.
-
-  Київ має особливе місце в історії єврейської музичної культури. Його багатошарова історія, пов'язана з життям різних етнічних і культурних спільнот, створила підґрунтя для формування багатої музичної традиції. Сьогодні інтерес до клезмерської музики в Києві є частиною ширшого процесу переосмислення культурної спадщини, відновлення історичної пам'яті та пошуку нових форм її актуалізації в сучасному мистецькому просторі.
-
-  Важливою подією в новітній історії цього процесу став Kyiv Klezmer Festival — міжнародний фестиваль сучасної клезмерської музики та єврейської культури, започаткований у 2018 році. Його концерти, що відбувалися на Контрактовій площі та інших київських майданчиках, об'єднували українських і зарубіжних виконавців, знайомили широку аудиторію з клезмерською музикою та представляли її як невіддільну частину багатокультурної спадщини України.
-
-  Фестиваль став помітним осередком популяризації клезмерської традиції в столиці. Після початку повномасштабного російського вторгнення у 2022 році цей фестивальний рух фактично перервався, а можливості для регулярного проведення подібних культурних подій суттєво звузилися. Проте інтерес до клезмерської музики не зник. Навпаки, прагнення зберегти її присутність у сучасному культурному житті Києва набуло нових форм.
-
-  Одним із проявів такого інтересу стала поява студентської ініціативи Glier Klezmer Band у Київській муніципальній академії музики ім. Р. М. Глієра.
-
-  Важливо, що ця ініціатива виникла з бажання самих студентів грати клезмерську музику, досліджувати її особливості, формувати власний репертуар і виступати перед слухачами. Таким чином, звернення до клезмерської традиції стало не лише частиною навчального процесу, а й самостійним творчим вибором молодих музикантів.
-
-  Для студентів участь у Glier Klezmer Band — це можливість вийти за межі звичного академічного репертуару, познайомитися з іншими принципами музичного мислення, відчути специфіку ансамблевої взаємодії та відкрити для себе особливу свободу клезмерського виконавства. Важливими складовими цієї практики є робота з історичними звукозаписами, вивчення характерних мелодичних і ритмічних зворотів, пошук відповідної артикуляції та імпровізаційної свободи.
-
-  Прагнення студентів відновити активне клезмерське музикування в Києві можна розглядати як своєрідне продовження культурного руху, який раніше об'єднував виконавців і слухачів навколо Kyiv Klezmer Festival. Якщо фестиваль створював простір для зустрічі професійних музикантів і широкої аудиторії, то Glier Klezmer Band демонструє можливість такого відродження через молодіжне середовище, музичну освіту та ініціативу самих виконавців.
-
-  Частина творів, представлених у цій збірці, вже увійшла до концертного репертуару Glier Klezmer Band і була виконана колективом під час концертних виступів. Отже, видання фіксує не лише результати роботи над нотним матеріалом, а й досвід його практичного сценічного втілення. Музика, опрацьована для збірки, вже пройшла перевірку ансамблевим виконанням і стала частиною живого музичного спілкування.
-
-  Ця збірка є спробою представити клезмерську музику саме в такому контексті — як живу традицію, відкриту до нового прочитання та творчого розвитку.
-
-  До видання увійшли мелодії різного походження: традиційні клезмерські награвання, єврейські пісенні теми, танцювальні композиції та твори, пов'язані з історією єврейської міської музичної культури. Частина цього репертуару добре відома завдяки історичним звукозаписам і виконавській практиці клезмерських музикантів XX століття. Інші твори належать до ширшого кола популярної єврейської музики, яка взаємодіяла з клезмерською традицією та з часом увійшла до репертуару інструментальних ансамблів.
-
-  Працюючи над добором матеріалу, ми прагнули зберегти його стилістичну своєрідність, водночас ураховуючи можливості сучасного камерного виконавства. Важливим завданням стало не лише нотне відтворення мелодичного матеріалу, а й пошук відповідних фактурних рішень, які дали б змогу розкрити характер кожного твору в ансамблі скрипки, кларнета та акордеона або фортепіано.
-
-  Особливу увагу приділено взаємодії мелодичних інструментів. Їхні партії можуть розвиватися в унісоні або октаву, доповнювати одна одну в діалозі, обмінюватися мелодичними фразами чи створювати багатоголосну фактуру. Важливим засобом ансамблевої виразності стає поєднання протяжного мелодичного викладу з рухливою ритмічною підтримкою, використання характерних танцювальних формул, підголоскових елементів, гармонічних опор і фактурних контрастів.
-
-  Водночас ці аранжування не ставлять за мету відтворення певного історичного складу клезмерської капели. Йдеться про сучасне камерне прочитання музики, у якому традиційні інтонаційні та ритмічні особливості поєднуються з можливостями академічного ансамблевого виконавства. Такий підхід дає змогу зберегти характерну енергетику клезмерської музики, не обмежуючи виконавців наслідуванням усталених моделей.
-
-  Важливою складовою роботи над збіркою стала участь студентів, які долучилися до творчого опрацювання музичного матеріалу. Під моїм керівництвом здійснювалися добір і визначення принципів ансамблевого викладу, робота над фактурою, підготовка нотного матеріалу та його подальше редагування. Цей процес став не лише практичним досвідом роботи з історичним музичним репертуаром, а й формою творчого діалогу між різними поколіннями музикантів.
-
-  Для студентів така робота відкриває можливість безпосередньо познайомитися з особливостями клезмерської традиції, дослідити її виконавську специфіку та спробувати власні сили в аранжуванні. Водночас вона демонструє, що музична спадщина може бути не лише предметом історичного вивчення, а й джерелом актуальної творчої практики.
-
-  Назва «Клезмерська музика в сучасному Києві» відображає основну ідею видання. Йдеться не про географічну локалізацію певного історичного стилю. Це погляд на традицію з позиції сучасного музиканта, який працює в Києві, звертається до музики минулого та шукає можливості її подальшого існування в сьогоденні.
-
-  Сподіваюся, що ця збірка стане корисним матеріалом для студентів музичних закладів, викладачів, камерних ансамблів і всіх виконавців, зацікавлених клезмерською музикою. Хотілося б, щоб запропоновані аранжування не лише розширили їхній репертуар, а й заохотили до самостійного дослідження цієї багатої музичної традиції, пошуку нових інтерпретацій та власного творчого діалогу з нею.
-
-  Адже збереження музичної традиції — це не лише вивчення її минулого. Це також готовність грати її сьогодні, знаходити однодумців, створювати нові ансамблі та передавати зацікавлення нею наступним поколінням музикантів.
-intro_en: ''
-email: ''
-cover: /media/img/cover.png
-painting_credit_uk: ''
-painting_credit_en: ''
+author_role_en: Compiler, PhD in Art Studies, Associate Professor, R. Glier Kyiv Municipal Academy of Music
+email: finale.mus@gmail.com
+cover: /media/img/cover.jpg
+painting_credit_uk: Іссахар Бер Рибак (1897–1935), «Музиканти», 1917
+painting_credit_en: Issachar Ber Ryback (1897–1935), Musicians, 1917
+credits_uk: |-
+  Упорядник: Тетяна Ігорівна Тучинська, кандидат мистецтвознавства, доцент кафедри гуманітарних та музично-інноваційних дисциплін Київської муніципальної академії музики ім. Р. М. Глієра
+  Музичний редактор: Тетяна Тучинська
+  Виконавська редакція партії скрипки: Олександр Пінчук
+  Нотний набір та верстка: Тетяна Тучинська
+  Дизайн обкладинки: Вікторія Лазарєва
+  Видавництво: Kyiv Music Publishers, Київ, 2026
+credits_en: |-
+  Compiled by: Tetiana Tuchynska, PhD in Art Studies, Associate Professor of the Department of Humanities and Music-Innovative Disciplines, R. Glier Kyiv Municipal Academy of Music
+  Music Editor: Tetiana Tuchynska
+  Violin Editing and Proofreading: Olexandr Pinchuk
+  Music Engraving & Layout: Tetiana Tuchynska
+  Cover Design: Viktoriia Lazareva
+  Publisher: Kyiv Music Publishers, Kyiv, 2026
 grant_logo: ''
-grant_text_uk: ''
-grant_text_en: ''
+grant_text_uk: Проєкт реалізується за підтримки програми «Архів та мистецтво. Гранти на дослідження єврейської спадщини», яку реалізує ГО «Культура Медіальна» за фінансової підтримки ЮНЕСКО та Європейського Союзу. Зміст цього матеріалу є виключною відповідальністю авторів/-ок та не обов'язково відображає позицію ГО «Культура Медіальна», ЮНЕСКО та Європейського Союзу.
+grant_text_en: The project is implemented with the support of the programme “Archive and Art. Grants for Jewish Heritage Research”, run by the NGO Kultura Medialna with the financial support of UNESCO and the European Union. The content of this material is the sole responsibility of its authors and does not necessarily reflect the position of the NGO Kultura Medialna, UNESCO or the European Union.
