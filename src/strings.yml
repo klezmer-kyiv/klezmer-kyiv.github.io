@@ -71,18 +71,14 @@ uk:
   contact_kicker: Зв'язок
   contact_heading: Друкована збірка та запитання
   contact_text: Хочете отримати збірку на папері або маєте запитання щодо нот? Напишіть листа — відповідь прийде на вашу пошту.
+  contact_email_label: Пошта упорядниці
+  write_letter: Написати листа
+  write_in_gmail: Написати з Gmail
+  open_mail_app: Поштова програма
   copy_address: Скопіювати адресу
   address_copied: Адресу скопійовано
-  form_name: Ваше ім'я
-  form_topic: Тема
-  form_topic_print: Замовити друковану збірку
-  form_topic_question: Запитання про збірку
-  form_topic_other: Інше
-  form_message: Повідомлення
-  form_send: Написати листа
-  form_hint: Лист відкриється у вашій поштовій програмі — лишиться натиснути «Надіслати».
-  form_opened: Лист готовий у вашій поштовій програмі. Якщо вона не відкрилась — скопіюйте адресу ліворуч і напишіть звідти, де вам зручно.
-  form_subject: Збірка «Клезмерська музика в сучасному Києві»
+  contact_hint: Новий лист відкриється у вашій пошті — адресу й тему вже буде вказано.
+  mail_subject: Збірка «Клезмерська музика в сучасному Києві»
 
   # вихідні дані й підтримка
   colophon_kicker: Видання
@@ -150,18 +146,14 @@ en:
   contact_kicker: Contact
   contact_heading: Printed edition & questions
   contact_text: Would you like a printed copy, or do you have a question about the scores? Write an email — the reply will come to your inbox.
+  contact_email_label: Compiler’s email
+  write_letter: Write an email
+  write_in_gmail: Write in Gmail
+  open_mail_app: Mail app
   copy_address: Copy address
   address_copied: Address copied
-  form_name: Your name
-  form_topic: Topic
-  form_topic_print: Order a printed copy
-  form_topic_question: A question about the collection
-  form_topic_other: Other
-  form_message: Message
-  form_send: Write an email
-  form_hint: The message will open in your mail app — just press “Send”.
-  form_opened: The message is ready in your mail app. If it did not open, copy the address on the left and write from wherever you prefer.
-  form_subject: “Klezmer Music in Contemporary Kyiv” collection
+  contact_hint: A new email will open in your mailbox — the address and subject will already be filled in.
+  mail_subject: “Klezmer Music in Contemporary Kyiv” collection
 
   colophon_kicker: Edition
   grant_kicker: Supported by

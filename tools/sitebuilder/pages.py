@@ -3,6 +3,7 @@
 import datetime
 import json
 from pathlib import Path
+from urllib.parse import quote
 
 import jinja2
 
@@ -10,6 +11,15 @@ from . import config
 from .content import localized
 from .score import Score
 from .text import format_megabytes, markdown_to_html, parse_credits, plural_uk, polish_typography
+
+# Підписи з src/strings.yml, які потрібні скриптам сторінки (решту шаблон вставляє в HTML сам).
+STRINGS_FOR_SCRIPTS = (
+    "play",
+    "pause",
+    "read_more",
+    "read_less",
+    "address_copied",
+)
 
 
 def render_pages(
@@ -120,12 +130,24 @@ def _build_context(
         "images": images,
         # зв'язок і вихідні дані
         "email": email,
+        "mail_app_link": _mail_app_link(email, ui["mail_subject"]),
+        "gmail_link": _gmail_link(email, ui["mail_subject"]),
         "credits": parse_credits(text("credits")),
         "grant_logo": site.get("grant_logo") or "",
         "grant_html": markdown_to_html(text("grant_text")),
         # дані для скриптів сторінки
         "page_data_json": _page_data_json(ui, title, subtitle, author, images, localized_pieces),
     }
+
+
+def _mail_app_link(email: str, subject: str) -> str:
+    """Посилання, що відкриває новий лист у поштовій програмі відвідувача."""
+    return f"mailto:{email}?subject={quote(subject)}" if email else ""
+
+
+def _gmail_link(email: str, subject: str) -> str:
+    """Посилання, що відкриває новий лист у Gmail (у браузері)."""
+    return f"{config.GMAIL_COMPOSE_URL}&to={quote(email)}&su={quote(subject)}" if email else ""
 
 
 def _facts(ui: dict, piece_count: int, page_count: int, language: str) -> list[dict]:
@@ -147,8 +169,7 @@ def _counted_word(count: int, forms: list[str], language: str) -> str:
 def _page_data_json(ui: dict, title: str, subtitle: str, author: str, images: dict, pieces: list[dict]) -> str:
     """JSON, який читають скрипти сторінки (програвач, форма): тексти кнопок і список записів."""
     data = {
-        "strings": {key: ui[key] for key in ("play", "pause", "read_more", "read_less", "form_opened", "address_copied")
-        },
+        "strings": {key: ui[key] for key in STRINGS_FOR_SCRIPTS},
         "album": f"{title} {subtitle}".strip(),
         "artist": author,
         "cover": images["cover"],

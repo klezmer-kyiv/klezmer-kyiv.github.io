@@ -1,12 +1,15 @@
 {#
   «Зв'язок»: як написати упорядниці на пошту (поле email у content/site.yml).
 
-  Сайт нічого не збирає й не надсилає сам. Форма лише складає лист і відкриває його
-  в поштовій програмі відвідувача (scripts/contact-form.js); надсилає його сам відвідувач
-  зі своєї скриньки. Тому поля «ваша пошта» тут немає — вона й так буде в листі.
-  Без JavaScript спрацює action форми — теж через поштову програму.
+  Полів для тексту тут немає навмисно: сайт нічого не збирає й не надсилає.
+  Кнопки відкривають новий лист одразу в пошті відвідувача — з уже вказаними адресою й темою.
+
+  Кнопки залежать від пристрою (класи on-touch / on-desktop, styles/02-elements.css):
+    телефон    — «Написати листа» (поштова програма там є завжди);
+    комп'ютер  — «Написати з Gmail» (новий лист у сусідній вкладці) і «Поштова програма»,
+                 бо на комп'ютері пошту часто читають у браузері й посилання mailto: нічого не відкриває.
+  «Скопіювати адресу» — для будь-якої іншої пошти (scripts/copy-address.js).
 #}
-{% import "widgets/icons.html" as icon %}
 <section class="contact" id="contact">
   <div class="wrap contact__grid">
 
@@ -14,38 +17,19 @@
       <p class="kicker">{{ ui.contact_kicker }}</p>
       <h2 class="h2 h2--sm">{{ ui.contact_heading }}</h2>
       <p class="contact__text">{{ ui.contact_text }}</p>
-      <p class="contact__direct">
-        <a href="mailto:{{ email }}">{{ email }}</a>
-        <button type="button" class="contact__copy" data-copy-address>{{ ui.copy_address }}</button>
-      </p>
     </div>
 
-    <form class="form" action="mailto:{{ email }}" method="post" enctype="text/plain" data-reveal
-          data-contact-form
-          data-recipient="{{ email }}"
-          data-subject="{{ ui.form_subject }}">
-      <label class="form__field">
-        <span>{{ ui.form_name }}</span>
-        <input type="text" name="name" autocomplete="name" maxlength="100">
-      </label>
-      <label class="form__field">
-        <span>{{ ui.form_topic }}</span>
-        <select name="topic">
-          <option>{{ ui.form_topic_print }}</option>
-          <option>{{ ui.form_topic_question }}</option>
-          <option>{{ ui.form_topic_other }}</option>
-        </select>
-      </label>
-      <label class="form__field form__field--wide">
-        <span>{{ ui.form_message }}</span>
-        <textarea name="message" rows="5" required maxlength="3000"></textarea>
-      </label>
-
-      <div class="form__foot">
-        <button class="btn btn--ink" type="submit">{{ ui.form_send }}{{ icon.send() }}</button>
-        <p class="form__status" data-form-status role="status" aria-live="polite">{{ ui.form_hint }}</p>
+    <div class="mailcard" data-reveal>
+      <p class="mailcard__label">{{ ui.contact_email_label }}</p>
+      <a class="mailcard__address" href="{{ mail_app_link }}">{{ email }}</a>
+      <div class="mailcard__actions">
+        <a class="btn btn--ink on-touch" href="{{ mail_app_link }}">{{ ui.write_letter }}</a>
+        <a class="btn btn--ink on-desktop" href="{{ gmail_link }}" target="_blank" rel="noopener">{{ ui.write_in_gmail }}</a>
+        <a class="btn btn--outline on-desktop" href="{{ mail_app_link }}">{{ ui.open_mail_app }}</a>
+        <button class="btn btn--outline" type="button" data-copy-address="{{ email }}">{{ ui.copy_address }}</button>
       </div>
-    </form>
+      <p class="mailcard__hint">{{ ui.contact_hint }}</p>
+    </div>
 
   </div>
 </section>

@@ -7,7 +7,7 @@
  *   player.js        програвач плюс/мінус (waveform.js малює хвилю запису)
  *   score-viewer.js  стрічка сторінок нот
  *   lightbox.js      сторінка нот на весь екран
- *   contact-form.js  надсилання форми зв'язку
+ *   copy-address.js  кнопка «Скопіювати адресу» в розділі «Зв'язок»
  *
  * Дані сторінки (тексти кнопок, список записів) збирач кладе в <script id="page-data">.
  */
@@ -18,7 +18,7 @@ import { initArticleFold } from "./article.js";
 import { initPlayer } from "./player.js";
 import { initScoreViewer } from "./score-viewer.js";
 import { initLightbox } from "./lightbox.js";
-import { initContactForm } from "./contact-form.js";
+import { initCopyAddress } from "./copy-address.js";
 
 const pageData = readPageData();
 
@@ -32,4 +32,4 @@ if (scoreViewer) {
   initLightbox(scoreViewer);
 }
 
-initContactForm(pageData.strings);
+initCopyAddress(pageData.strings);

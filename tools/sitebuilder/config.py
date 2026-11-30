@@ -25,6 +25,10 @@ LANGUAGES = ("uk", "en")
 DEFAULT_LANGUAGE = "uk"  # її сторінка лежить у корені сайту, решта — у /<мова>/
 KYIV_UTC_OFFSET_HOURS = 2
 
+# ---------- зв'язок ----------
+# Адреса, за якою Gmail відкриває вікно нового листа; до неї додаються отримувач (to) і тема (su).
+GMAIL_COMPOSE_URL = "https://mail.google.com/mail/?view=cm&fs=1"
+
 # ---------- ноти (PDF збірки) ----------
 SCORE_PAGE_WIDTHS_PX = {"large": 1400, "small": 760}  # лупа на весь екран / стрічка сторінок
 SCORE_PAGE_GRAY_LEVELS = 16  # ноти чорно-білі: 16 відтінків дають малий PNG без втрати чіткості

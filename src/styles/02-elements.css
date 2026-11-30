@@ -109,6 +109,14 @@
 .btn--ink:hover {
   background: #000;
 }
+.btn--outline {
+  border: 1px solid var(--p-ink);
+  color: var(--p-ink);
+}
+.btn--outline:hover {
+  background: var(--p-ink);
+  color: var(--paper);
+}
 .btn--light {
   background: var(--paper);
   color: var(--p-ink);
@@ -141,4 +149,19 @@
 }
 .paper ::selection {
   background: rgba(219, 113, 52, 0.3);
+}
+
+/* ---------- телефон чи комп'ютер ----------
+   Елемент із класом on-touch видно лише на сенсорних пристроях без миші (телефон, планшет),
+   з класом on-desktop — лише на решті. Це про спосіб керування, а не про ширину екрана:
+   вузьке вікно на комп'ютері лишається «комп'ютером». */
+@media not all and (hover: none) and (pointer: coarse) {
+  .on-touch {
+    display: none !important;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .on-desktop {
+    display: none !important;
+  }
 }

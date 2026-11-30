@@ -153,11 +153,8 @@
     grid-column: 1 / -1;
     justify-content: flex-start;
   }
-  .form {
-    grid-template-columns: 1fr;
-  }
-  .form__foot .btn {
-    width: 100%;
+  .mailcard__actions .btn {
+    flex: 1 1 100%;
     justify-content: center;
   }
   /* Аранжувальник — окремим рядком; тривалість і сторінки — під ним, без крапки-роздільника на початку. */
