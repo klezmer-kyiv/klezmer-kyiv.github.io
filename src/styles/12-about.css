@@ -1,7 +1,7 @@
 /* «Про збірку»: обкладинка, цифри, стаття упорядниці. */
 
 .about {
-  padding: var(--sec) 0;
+  padding: var(--section-gap) 0;
   box-shadow: inset 0 34px 44px -38px rgba(0, 0, 0, 0.4);
 }
 .about__grid {
@@ -33,39 +33,39 @@
 .about__cover figcaption {
   margin-top: 18px;
   font-size: 13px;
-  color: var(--p-ink-2);
+  color: var(--paper-ink-2);
 }
 .facts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   margin: 36px 0 0;
-  border-top: 1px solid var(--p-line);
+  border-top: 1px solid var(--paper-line);
   padding-top: 22px;
 }
 .facts div {
   margin: 0;
 }
 .facts dt {
-  font: 300 54px/1 var(--f-d);
-  color: var(--p-ink);
+  font: 300 54px/1 var(--font-display);
+  color: var(--paper-ink);
   font-variant-numeric: lining-nums;
 }
 .facts dd {
   margin: 6px 0 0;
-  font: 600 11px/1.3 var(--f-t);
+  font: 600 11px/1.3 var(--font-text);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--p-ink-3);
+  color: var(--paper-ink-3);
 }
 /* Анотація — коротко про збірку, над статтею. */
 .annotation {
   max-width: 62ch;
   margin-bottom: clamp(36px, 5vw, 64px);
   padding: 22px 0 6px 22px;
-  border-left: 2px solid var(--acc);
-  font: 400 15px/1.65 var(--f-t);
-  color: var(--p-ink-2);
+  border-left: 2px solid var(--accent);
+  font: 400 15px/1.65 var(--font-text);
+  color: var(--paper-ink-2);
 }
 .annotation p {
   margin: 0 0 1em;
@@ -73,7 +73,7 @@
 .annotation__label,
 .prose__label {
   margin: 0 0 14px;
-  font: 600 11px/1.3 var(--f-t);
+  font: 600 11px/1.3 var(--font-text);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #a04a17;
@@ -82,8 +82,8 @@
   margin-bottom: 22px;
 }
 .prose {
-  font: 500 clamp(20px, 1.6vw, 25px) / 1.6 var(--f-d);
-  color: var(--p-ink);
+  font: 500 clamp(20px, 1.6vw, 25px) / 1.6 var(--font-display);
+  color: var(--paper-ink);
   max-width: 33em;
   hanging-punctuation: first;
 }
@@ -94,7 +94,7 @@
   max-height: 7.5em;
   overflow: hidden;
 }
-.more {
+.read-more {
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -102,24 +102,24 @@
   height: 50px;
   padding: 0 22px;
   border-radius: 999px;
-  border: 1px solid var(--p-ink);
-  font: 600 13px/1 var(--f-t);
+  border: 1px solid var(--paper-ink);
+  font: 600 13px/1 var(--font-text);
   letter-spacing: 0.06em;
-  color: var(--p-ink);
+  color: var(--paper-ink);
   transition:
     background 0.3s,
     color 0.3s;
 }
-.more:hover {
-  background: var(--p-ink);
+.read-more:hover {
+  background: var(--paper-ink);
   color: var(--paper);
 }
-.more svg {
+.read-more svg {
   width: 16px;
   height: 16px;
   transition: transform 0.4s var(--ease);
 }
-.more[aria-expanded="true"] svg {
+.read-more[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
 .prose p {
@@ -131,11 +131,11 @@
   font-size: 1.32em;
   line-height: 1.4;
   font-weight: 400;
-  color: var(--p-ink);
+  color: var(--paper-ink);
 }
 .prose > p:first-of-type::first-letter {
   float: left;
-  font: 300 4.1em/0.78 var(--f-d);
+  font: 300 4.1em/0.78 var(--font-display);
   color: #c8612a;
   margin: 0.08em 0.1em 0 -0.02em;
 }
@@ -145,17 +145,17 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 2px;
-  border-top: 1px solid var(--p-line);
+  border-top: 1px solid var(--paper-line);
   padding-top: 1em;
 }
 .sign__name {
-  font: italic 400 1.5em/1.1 var(--f-d);
+  font: italic 400 1.5em/1.1 var(--font-display);
 }
 .sign__role {
   max-width: 46ch;
   text-align: right;
-  font: 600 11px/1.5 var(--f-t);
+  font: 600 11px/1.5 var(--font-text);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--p-ink-3);
+  color: var(--paper-ink-3);
 }

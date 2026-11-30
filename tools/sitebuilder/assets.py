@@ -6,6 +6,16 @@ from pathlib import Path
 from . import config
 
 
+def empty_directory(directory: Path) -> None:
+    """Очищає теку, не видаляючи її саму: локальний сервер перегляду може тримати її відкритою."""
+    directory.mkdir(exist_ok=True)
+    for item in directory.iterdir():
+        if item.is_dir():
+            shutil.rmtree(item)
+        else:
+            item.unlink()
+
+
 def copy_assets(output_dir: Path) -> None:
     """Складає теку assets/ і копіює media/ як є."""
     assets_dir = output_dir / "assets"

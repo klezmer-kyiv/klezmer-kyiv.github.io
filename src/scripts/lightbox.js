@@ -6,7 +6,7 @@ import { select } from "./dom.js";
 
 const SWIPE_DISTANCE_PX = 60; // коротший рух пальцем вважаємо дотиком, а не гортанням
 
-/** @param scoreViewer інтерфейс переглядача нот (див. initScoreViewer) */
+/** @param scoreViewer інтерфейс переглядача нот (див. initScoreViewer у score-viewer.js) */
 export function initLightbox(scoreViewer) {
   const dialog = select("#lightbox");
   const image = select("[data-image]", dialog);
@@ -15,11 +15,13 @@ export function initLightbox(scoreViewer) {
   const { pageCount } = scoreViewer;
   let currentPage = 1;
 
+  const isZoomed = () => dialog.classList.contains("is-zoom");
+
   function showPage(page) {
     // Гортання по колу: після останньої сторінки — перша.
     currentPage = ((page - 1 + pageCount) % pageCount) + 1;
     image.src = scoreViewer.largeImageUrl(currentPage);
-    image.alt = String(currentPage);
+    image.alt = scoreViewer.pageLabel(currentPage);
     counter.textContent = `${currentPage} / ${pageCount}`;
     scrollArea.scrollTo(0, 0);
     preloadNeighbours();
@@ -51,6 +53,8 @@ export function initLightbox(scoreViewer) {
   select("[data-close]", dialog).addEventListener("click", () => dialog.close());
 
   dialog.addEventListener("keydown", (event) => {
+    // У збільшеному режимі стрілки прокручують саму сторінку — гортання їм не заважає.
+    if (isZoomed()) return;
     if (event.key === "ArrowRight") showPage(currentPage + 1);
     else if (event.key === "ArrowLeft") showPage(currentPage - 1);
     else return;
@@ -63,7 +67,7 @@ export function initLightbox(scoreViewer) {
     "touchstart",
     (event) => {
       const singleFinger = event.touches.length === 1;
-      touchStartX = singleFinger && !dialog.classList.contains("is-zoom") ? event.touches[0].clientX : null;
+      touchStartX = singleFinger && !isZoomed() ? event.touches[0].clientX : null;
     },
     { passive: true },
   );

@@ -3,17 +3,20 @@
  *   • шапка дістає тло після початку прокручування й ховається, коли читач гортає вниз;
  *   • картина першого екрана повільно зсувається (паралакс);
  *   • у меню підсвічується розділ, який зараз на екрані.
+ *
+ * Розмітка — sections/header.html (data-menu) і sections/hero.html (data-hero).
  */
 import { select, selectAll, prefersReducedMotion, clamp } from "./dom.js";
 
 const SOLID_HEADER_AFTER_PX = 40; // відколи шапці потрібне тло
 const HIDE_HEADER_AFTER_PX = 500; // вище цієї позначки шапку не ховаємо
 const SCROLL_DIRECTION_TOLERANCE_PX = 6; // щоб шапка не смикалась від дрібних рухів
-const MENU_SECTION_IDS = ["about", "pieces", "score", "download", "contact"];
+// «Поточний» розділ — той, що перетинає вузьку смугу трохи вище середини екрана.
+const CURRENT_SECTION_BAND = "-45% 0px -50% 0px";
 
 export function initHeader() {
   const header = select("#site-header");
-  const hero = select(".hero");
+  const hero = select("[data-hero]");
   let lastScrollY = scrollY;
   let frameRequested = false;
 
@@ -31,10 +34,11 @@ export function initHeader() {
     }
     lastScrollY = y;
 
-    // --p (0…1) — наскільки перший екран уже прокручено; CSS рухає за ним картину й заголовок.
+    // --hero-scroll-progress (0…1) — наскільки перший екран уже прокручено;
+    // CSS рухає за ним картину й заголовок (styles/11-hero.css).
     if (hero && !prefersReducedMotion) {
       const progress = clamp(y / hero.offsetHeight, 0, 1);
-      hero.style.setProperty("--p", progress.toFixed(4));
+      hero.style.setProperty("--hero-scroll-progress", progress.toFixed(4));
     }
   }
 
@@ -54,8 +58,9 @@ export function initHeader() {
   highlightCurrentMenuItem();
 }
 
+/** Розділи беремо з посилань самого меню (href="#about" → елемент з id="about"), окремого списку немає. */
 function highlightCurrentMenuItem() {
-  const links = selectAll(".hd__nav a");
+  const links = selectAll("[data-menu] a");
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -64,11 +69,10 @@ function highlightCurrentMenuItem() {
         links.forEach((link) => link.classList.toggle("is-on", link.getAttribute("href") === currentHref));
       }
     },
-    // «Поточний» розділ — той, що перетинає вузьку смугу посередині екрана.
-    { rootMargin: "-45% 0px -50% 0px" },
+    { rootMargin: CURRENT_SECTION_BAND },
   );
-  for (const id of MENU_SECTION_IDS) {
-    const section = document.getElementById(id);
+  for (const link of links) {
+    const section = document.getElementById(link.getAttribute("href").slice(1));
     if (section) observer.observe(section);
   }
 }

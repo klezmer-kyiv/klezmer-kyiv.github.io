@@ -1,4 +1,4 @@
-/** Дрібні помічники, спільні для всіх модулів. */
+/** Дрібні помічники, спільні для всіх модулів. Єдиний модуль без функції init…: це бібліотека. */
 
 /** Перший елемент за CSS-селектором (у межах root). */
 export const select = (selector, root = document) => root.querySelector(selector);
@@ -9,8 +9,11 @@ export const selectAll = (selector, root = document) => [...root.querySelectorAl
 /** Користувач попросив у системі менше анімацій — тоді нічого не рухаємо плавно. */
 export const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Значення для scrollTo / scrollIntoView з урахуванням цього побажання. */
-export const scrollBehavior = prefersReducedMotion ? "auto" : "smooth";
+/**
+ * Значення для scrollTo / scrollIntoView з урахуванням цього побажання.
+ * Без анімації — саме "instant": значення "auto" означає «як задано в CSS», а там може бути smooth.
+ */
+export const scrollBehavior = prefersReducedMotion ? "instant" : "smooth";
 
 /** Секунди → «3:07». */
 export function formatTime(seconds) {

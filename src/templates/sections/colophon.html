@@ -16,7 +16,7 @@
     {% if grant_logo or grant_html %}
     <div class="grant" data-reveal>
       <h2 class="kicker">{{ ui.grant_kicker }}</h2>
-      {% if grant_logo %}<img class="grant__logo" src="{{ grant_logo }}" alt="UNESCO · Kultura Medialna · Funded by the European Union" loading="lazy">{% endif %}
+      {% if grant_logo %}<img class="grant__logo" src="{{ grant_logo }}" alt="{{ ui.grant_logo_alt }}" loading="lazy">{% endif %}
       {% if grant_html %}<div class="grant__text">{{ grant_html|safe }}</div>{% endif %}
     </div>
     {% endif %}

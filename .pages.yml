@@ -67,13 +67,13 @@ content:
             type: file
             description: Повне звучання ансамблю. Файл понад 3 МБ надішліть Руді.
             options:
-              extensions: [mp3, m4a]
+              extensions: [mp3]
           - name: minus
             label: Мінусовка (mp3)
             type: file
             description: Супровід для гри разом. Файл понад 3 МБ надішліть Руді.
             options:
-              extensions: [mp3, m4a]
+              extensions: [mp3]
           - name: start_page
             label: Сторінка в збірці, де починається твір
             type: number
@@ -151,6 +151,7 @@ content:
       - name: cover
         label: Обкладинка
         type: image
+        required: true
         description: Верхня частина (картина) стає фоном першого екрана.
       - name: painting_credit_uk
         label: Автор і назва картини (укр.)

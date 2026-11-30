@@ -9,6 +9,9 @@
     <родина>-<набір символів>-<номер>.woff2   файли шрифту
     <родина>.css                              правила @font-face з unicode-range
 Браузер завантажує лише ті файли, символи з яких є на сторінці.
+
+Після запуску перевірте рядок <link rel="preload"> у src/templates/page.html:
+там названо конкретний файл (номер у назві), і після зміни шрифту номер може стати іншим.
 """
 
 import re
@@ -49,6 +52,10 @@ def save_family(specification: str) -> None:
     family = specification.split(":")[0]
     slug = re.sub(r"[^a-z0-9]+", "-", family.lower()).strip("-")
     google_css = download(stylesheet_url(specification)).decode()
+    # Старі файли родини видаляємо: назви будуються за порядковим номером, і після зміни накреслень
+    # під тим самим номером може виявитись інший шрифт.
+    for old_file in FONTS_DIR.glob(f"{slug}-*.woff2"):
+        old_file.unlink()
 
     local_blocks = []
     saved_subsets = set()
@@ -57,9 +64,7 @@ def save_family(specification: str) -> None:
             continue
         remote_url = _WOFF2_URL.search(block).group(1)
         file_name = f"{slug}-{subset}-{len(local_blocks)}.woff2"
-        destination = FONTS_DIR / file_name
-        if not destination.exists():
-            destination.write_bytes(download(remote_url))
+        (FONTS_DIR / file_name).write_bytes(download(remote_url))
         local_blocks.append(f"/* {subset} */\n" + block.replace(remote_url, file_name))
         saved_subsets.add(subset)
 

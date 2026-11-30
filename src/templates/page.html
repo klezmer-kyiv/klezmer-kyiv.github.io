@@ -20,20 +20,23 @@
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ site_url }}{{ page_path }}">
 <meta property="og:image" content="{{ site_url }}{{ images.social }}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="{{ images.social_width }}">
+<meta property="og:image:height" content="{{ images.social_height }}">
 <meta property="og:locale" content="{{ 'uk_UA' if language == 'uk' else 'en_US' }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1a1918">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+{# Файл основної гарнітури заголовків: номер у назві дає tools/fonts.py (порядок блоків у Google Fonts). #}
 <link rel="preload" href="/assets/fonts/cormorant-{{ 'cyrillic-5' if language == 'uk' else 'latin-7' }}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="{{ images.hero_small }}" imagesrcset="{{ images.hero_srcset }}" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/fonts/cormorant.css">
 <link rel="stylesheet" href="/assets/fonts/montserrat.css">
 <link rel="stylesheet" href="/assets/style.css?v={{ build_stamp }}">
+{# Клас js вмикає оформлення, якому потрібні скрипти (поява блоків). Без JavaScript усе видно одразу. #}
+<script>document.documentElement.classList.add("js")</script>
 </head>
-<body class="is-{{ language }}">
-<a class="skip" href="#about">{{ ui.skip_to_content }}</a>
+<body>
+<a class="skip-link" href="#about">{{ ui.skip_to_content }}</a>
 
 {% include "sections/header.html" %}
 

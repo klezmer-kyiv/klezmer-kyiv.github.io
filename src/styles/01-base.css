@@ -14,7 +14,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 16px/1.6 var(--f-t);
+  font: 400 16px/1.6 var(--font-text);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -35,15 +35,15 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 2px solid var(--acc);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
 }
 .hero :focus-visible,
 .pieces :focus-visible,
-.dl :focus-visible,
-.mp :focus-visible,
-.hd :focus-visible {
+.downloads :focus-visible,
+.mini-player :focus-visible,
+.site-header :focus-visible {
   outline-color: var(--ink);
 }
 /* Атрибут hidden має ховати елемент, навіть якщо клас задає йому display (напр. .sign). */
@@ -51,21 +51,21 @@ button {
   display: none !important;
 }
 .wrap {
-  width: var(--wrap);
+  width: var(--wrap-width);
   margin-inline: auto;
 }
-.skip {
+.skip-link {
   position: absolute;
   left: 12px;
   top: -60px;
   z-index: 100;
-  background: var(--acc);
-  color: var(--acc-ink);
+  background: var(--accent);
+  color: var(--accent-ink);
   padding: 10px 16px;
   border-radius: 10px;
   font-weight: 600;
   text-decoration: none;
 }
-.skip:focus {
+.skip-link:focus {
   top: 12px;
 }

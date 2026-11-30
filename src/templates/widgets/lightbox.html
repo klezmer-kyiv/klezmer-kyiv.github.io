@@ -1,11 +1,11 @@
 {# Лупа: сторінка нот на весь екран. Відкриває й гортає scripts/lightbox.js. #}
 {% import "widgets/icons.html" as icon %}
-<dialog class="lb" id="lightbox" aria-label="{{ ui.score_heading }}">
-  <div class="lb__scroll" data-scroll><img data-image alt=""></div>
-  <div class="lb__bar">
-    <button type="button" class="lb__btn" data-previous aria-label="{{ ui.previous }}">{{ icon.arrow_left() }}</button>
-    <span class="lb__n" data-counter></span>
-    <button type="button" class="lb__btn" data-next aria-label="{{ ui.next }}">{{ icon.arrow_right() }}</button>
-    <button type="button" class="lb__btn lb__close" data-close aria-label="{{ ui.close }}">{{ icon.close() }}</button>
+<dialog class="lightbox" id="lightbox" aria-label="{{ ui.score_heading }}">
+  <div class="lightbox__scroll" data-scroll><img data-image alt=""></div>
+  <div class="lightbox__bar">
+    <button type="button" class="lightbox__button" data-previous aria-label="{{ ui.previous }}">{{ icon.arrow_left() }}</button>
+    <span class="lightbox__counter" data-counter></span>
+    <button type="button" class="lightbox__button" data-next aria-label="{{ ui.next }}">{{ icon.arrow_right() }}</button>
+    <button type="button" class="lightbox__button lightbox__close" data-close aria-label="{{ ui.close }}">{{ icon.close() }}</button>
   </div>
 </dialog>

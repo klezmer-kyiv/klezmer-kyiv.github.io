@@ -8,7 +8,7 @@
   overflow: clip;
   isolation: isolate;
   background: var(--graphite);
-  --p: 0;
+  --hero-scroll-progress: 0;
 }
 .hero__art {
   position: absolute;
@@ -21,7 +21,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 28%;
-  transform: scale(calc(1.04 + var(--p) * 0.1)) translateY(calc(var(--p) * 6%));
+  transform: scale(calc(1.04 + var(--hero-scroll-progress) * 0.1)) translateY(calc(var(--hero-scroll-progress) * 6%));
   transform-origin: 50% 40%;
   animation: hero-in 2.4s var(--ease) both;
   will-change: transform;
@@ -47,7 +47,7 @@
     linear-gradient(180deg, rgba(84, 84, 84, 0) 44%, rgba(84, 84, 84, 0.6) 70%, var(--graphite) 90%),
     radial-gradient(120% 80% at 50% 30%, transparent 55%, rgba(20, 19, 18, 0.45) 100%);
 }
-.hero__in {
+.hero__inner {
   position: relative;
   z-index: 3;
   padding-bottom: clamp(56px, 9vh, 110px);
@@ -56,14 +56,14 @@
   flex-direction: column;
   align-items: flex-end;
   text-align: right;
-  transform: translateY(calc(var(--p) * -60px));
-  opacity: calc(1 - var(--p) * 1.4);
+  transform: translateY(calc(var(--hero-scroll-progress) * -60px));
+  opacity: calc(1 - var(--hero-scroll-progress) * 1.4);
 }
-.is-en .hero__in {
+html:lang(en) .hero__inner {
   align-items: flex-start;
   text-align: left;
 }
-.hero__eye {
+.hero__eyebrow {
   margin-bottom: 26px;
   color: var(--ink);
   text-shadow:
@@ -72,7 +72,7 @@
 }
 .hero__title {
   text-shadow: 0 2px 40px rgba(20, 19, 18, 0.35);
-  font: 300 clamp(58px, 12.4vw, 196px) / 0.84 var(--f-d);
+  font: 300 clamp(58px, 12.4vw, 196px) / 0.84 var(--font-display);
   text-transform: uppercase;
   letter-spacing: -0.005em;
   margin: 0;
@@ -80,78 +80,78 @@
   flex-direction: column;
   align-items: inherit;
 }
-.hero__title .ln {
+.hero__title .title-line {
   display: block;
   overflow: hidden;
   padding: 0.02em 0.04em 0.06em;
   margin: -0.02em -0.04em -0.06em;
 }
-.hero__title .ln__in {
+.hero__title .title-line__inner {
   display: inline-block;
   transform: translateY(105%);
   animation: ln-up 1.3s var(--ease) forwards;
-  animation-delay: calc(0.35s + var(--d) * 0.14s);
+  animation-delay: calc(0.35s + var(--reveal-order) * 0.14s);
 }
 @keyframes ln-up {
   to {
     transform: none;
   }
 }
-.hero__sub {
-  font: 400 clamp(24px, 3.2vw, 46px) / 1.1 var(--f-t);
+.hero__subtitle {
+  font: 400 clamp(24px, 3.2vw, 46px) / 1.1 var(--font-text);
   font-weight: 400;
-  color: var(--acc-2);
+  color: var(--accent-light);
   margin: 14px 0 0;
   letter-spacing: -0.01em;
 }
-.hero__ens {
-  font: 400 clamp(15px, 1.4vw, 20px) / 1.35 var(--f-t);
+.hero__ensemble {
+  font: 400 clamp(15px, 1.4vw, 20px) / 1.35 var(--font-text);
   color: var(--ink);
   margin: 10px 0 0;
   max-width: 34ch;
   text-wrap: balance;
 }
-.hero__eye span {
+.hero__eyebrow span {
   white-space: nowrap;
 }
-.hero__alt {
+.hero__other-language {
   position: absolute;
   z-index: 3;
-  left: var(--gut);
+  left: var(--gutter);
   bottom: clamp(56px, 9vh, 110px);
   margin: 0;
   display: grid;
   gap: 6px;
   max-width: 30ch;
-  opacity: calc(0.92 - var(--p) * 1.4);
+  opacity: calc(0.92 - var(--hero-scroll-progress) * 1.4);
 }
-.is-en .hero__alt {
+html:lang(en) .hero__other-language {
   left: auto;
-  right: var(--gut);
+  right: var(--gutter);
   text-align: right;
   justify-items: end;
 }
-.hero__alt b {
-  font: 300 clamp(26px, 2.4vw, 40px) / 0.9 var(--f-d);
+.hero__other-language b {
+  font: 300 clamp(26px, 2.4vw, 40px) / 0.9 var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.01em;
 }
-.hero__alt em {
-  font: 400 clamp(14px, 1.15vw, 18px) / 1.2 var(--f-t);
+.hero__other-language em {
+  font: 400 clamp(14px, 1.15vw, 18px) / 1.2 var(--font-text);
   font-style: normal;
-  color: var(--acc-2);
+  color: var(--accent-light);
 }
-.hero__alt span {
-  font: 400 12px/1.4 var(--f-t);
+.hero__other-language span {
+  font: 400 12px/1.4 var(--font-text);
   color: var(--ink-2);
 }
-.hero__cta {
+.hero__actions {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
   margin-top: 38px;
   justify-content: inherit;
 }
-.is-uk .hero__cta {
+html:lang(uk) .hero__actions {
   justify-content: flex-end;
 }

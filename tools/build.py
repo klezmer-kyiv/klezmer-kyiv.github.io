@@ -11,27 +11,16 @@
 """
 
 import os
-import shutil
 import sys
-from pathlib import Path
 
 from sitebuilder import assets, catalog, config, images, pages
 from sitebuilder.content import load_yaml, media_file
 from sitebuilder.score import load_score
+from sitebuilder.text import BYTES_IN_MEGABYTE
 
 
 def log(message: str) -> None:
     print("·", message, flush=True)
-
-
-def empty_directory(directory: Path) -> None:
-    """Очищає теку, не видаляючи її саму: локальний сервер перегляду може тримати її відкритою."""
-    directory.mkdir(exist_ok=True)
-    for item in directory.iterdir():
-        if item.is_dir():
-            shutil.rmtree(item)
-        else:
-            item.unlink()
 
 
 def main() -> None:
@@ -43,8 +32,13 @@ def main() -> None:
     collection = load_yaml(config.CONTENT_DIR / "collection.yml")
     strings = load_yaml(config.SOURCE_DIR / "strings.yml")
 
+    # Без обкладинки сайт не зібрати — перевіряємо до того, як очистити попередній результат.
+    cover = media_file(site.get("cover"))
+    if not cover:
+        raise SystemExit("Немає обкладинки: перевірте поле cover у content/site.yml")
+
     # 2. Чиста тека результату та статичні файли
-    empty_directory(config.OUTPUT_DIR)
+    assets.empty_directory(config.OUTPUT_DIR)
     assets.copy_assets(config.OUTPUT_DIR)
 
     # 3. Ноти: сторінки PDF → картинки, карта збірки
@@ -61,23 +55,20 @@ def main() -> None:
 
     # 4. Твори (ноти + записи) і окремі партії
     pieces = catalog.build_pieces(collection, score, log)
-    parts = catalog.build_parts(collection)
+    parts = catalog.build_parts(collection, log)
     for piece in pieces:
-        recordings = "+".join(kind for kind in catalog.RECORDING_KINDS if piece[kind]) or "без запису"
-        log(f"  {piece['number']:>2}. {piece['title_en']}: с. {piece['start_page']}–{piece['end_page']}, {recordings}")
+        log("  " + catalog.describe_piece(piece))
 
     # 5. Зображення з обкладинки
-    cover = media_file(site.get("cover"))
-    if not cover:
-        raise SystemExit("Немає обкладинки: перевірте поле cover у content/site.yml")
     cover_images = images.build_cover_images(cover, config.OUTPUT_DIR)
 
     # 6. Сторінки та службові файли
-    pages.render_pages(site, strings, pieces, parts, score, cover_images, site_url, config.OUTPUT_DIR, log)
+    data = pages.SiteData(site, strings, pieces, parts, score, cover_images, site_url)
+    pages.render_pages(data, config.OUTPUT_DIR, log)
     pages.write_service_files(site_url, config.OUTPUT_DIR)
 
     total_bytes = sum(file.stat().st_size for file in config.OUTPUT_DIR.rglob("*") if file.is_file())
-    log(f"готово: _site/ {total_bytes / 1_048_576:.1f} МБ, адреса {site_url}")
+    log(f"готово: _site/ {total_bytes / BYTES_IN_MEGABYTE:.1f} МБ, адреса {site_url}")
 
 
 if __name__ == "__main__":

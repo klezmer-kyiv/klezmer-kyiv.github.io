@@ -12,7 +12,7 @@ const MAX_PIXEL_RATIO = 2; // чіткість на екранах із висо
 const BAR_HEIGHT_SHARE = 0.96; // найгучніший стовпчик не впирається в край
 
 const rootStyle = getComputedStyle(document.documentElement);
-const PLAYED_COLOR = rootStyle.getPropertyValue("--acc").trim() || "#db7134";
+const PLAYED_COLOR = rootStyle.getPropertyValue("--accent").trim() || "#db7134";
 const REMAINING_COLOR = "rgba(244, 239, 230, .2)";
 const HOVER_COLOR = "rgba(244, 239, 230, .42)";
 

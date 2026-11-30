@@ -15,10 +15,10 @@
 
 .kicker,
 .eyebrow {
-  font: 600 12px/1.2 var(--f-t);
+  font: 600 12px/1.2 var(--font-text);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--acc);
+  color: var(--accent);
   margin: 0 0 18px;
 }
 .eyebrow {
@@ -31,22 +31,22 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--acc);
+  background: var(--accent);
 }
-.h2 {
-  font: 300 clamp(44px, 6.4vw, 92px) / 0.95 var(--f-d);
+.heading {
+  font: 300 clamp(44px, 6.4vw, 92px) / 0.95 var(--font-display);
   letter-spacing: -0.01em;
   margin: 0;
   text-wrap: balance;
 }
-.h2--sm {
+.heading--small {
   font-size: clamp(36px, 4.6vw, 60px);
 }
-.sec-hd {
+.section-header {
   margin-bottom: clamp(40px, 6vw, 72px);
   max-width: 860px;
 }
-.sec-hd--row {
+.section-header--row {
   max-width: none;
   display: flex;
   align-items: flex-end;
@@ -54,7 +54,7 @@
   gap: 24px;
   flex-wrap: wrap;
 }
-.sec-hd__note {
+.section-header__note {
   margin: 22px 0 0;
   color: var(--ink-2);
   max-width: 560px;
@@ -68,7 +68,7 @@
   height: 52px;
   padding: 0 26px;
   border-radius: 999px;
-  font: 600 14px/1 var(--f-t);
+  font: 600 14px/1 var(--font-text);
   letter-spacing: 0.04em;
   text-decoration: none;
   transition:
@@ -86,12 +86,12 @@
 .btn:hover {
   transform: translateY(-2px);
 }
-.btn--acc {
-  background: var(--acc);
-  color: var(--acc-ink);
+.btn--accent {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
-.btn--acc:hover {
-  background: var(--acc-2);
+.btn--accent:hover {
+  background: var(--accent-light);
 }
 .btn--line {
   border: 1px solid rgba(244, 239, 230, 0.35);
@@ -103,44 +103,40 @@
   border-color: var(--ink);
 }
 .btn--ink {
-  background: var(--p-ink);
+  background: var(--paper-ink);
   color: var(--paper);
 }
 .btn--ink:hover {
   background: #000;
 }
 .btn--outline {
-  border: 1px solid var(--p-ink);
-  color: var(--p-ink);
+  border: 1px solid var(--paper-ink);
+  color: var(--paper-ink);
 }
 .btn--outline:hover {
-  background: var(--p-ink);
+  background: var(--paper-ink);
   color: var(--paper);
 }
-.btn--light {
-  background: var(--paper);
-  color: var(--p-ink);
-}
 
-[data-reveal] {
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(26px);
   transition:
     opacity 1s var(--ease),
     transform 1s var(--ease);
-  transition-delay: calc(var(--d, 0) * 0.09s);
+  transition-delay: calc(var(--reveal-order, 0) * 0.09s);
 }
-[data-reveal].in {
+.js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
-.hero [data-reveal] {
-  transition-delay: calc(0.6s + var(--d, 0) * 0.12s);
+.js .hero [data-reveal] {
+  transition-delay: calc(0.6s + var(--reveal-order, 0) * 0.12s);
 }
 
 .paper {
   background: var(--paper);
-  color: var(--p-ink);
+  color: var(--paper-ink);
   position: relative;
   color-scheme: light;
 }

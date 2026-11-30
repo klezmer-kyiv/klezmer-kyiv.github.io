@@ -2,13 +2,14 @@
 
 import datetime
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import quote
 
 import jinja2
 
 from . import config
-from .content import localized
+from .content import localized, media_file
 from .score import Score
 from .text import format_megabytes, markdown_to_html, parse_credits, plural_uk, polish_typography
 
@@ -22,25 +23,31 @@ STRINGS_FOR_SCRIPTS = (
 )
 
 
-def render_pages(
-    site: dict,
-    strings: dict,
-    pieces: list[dict],
-    parts: list[dict],
-    score: Score | None,
-    images: dict,
-    site_url: str,
-    output_dir: Path,
-    log,
-) -> None:
+@dataclass
+class SiteData:
+    """Усе, з чого складаються сторінки. Збирає tools/build.py, читає цей модуль."""
+
+    site: dict  # content/site.yml — тексти
+    strings: dict  # src/strings.yml — підписи інтерфейсу, {мова: {ключ: текст}}
+    pieces: list[dict]  # твори (catalog.build_pieces)
+    parts: list[dict]  # окремі партії (catalog.build_parts)
+    score: Score | None  # ноти; None — PDF збірки немає, розділ «Ноти» не показується
+    images: dict  # адреси зображень з обкладинки (images.build_cover_images)
+    site_url: str  # адреса сайту без кінцевої скісної риски
+
+
+def render_pages(data: SiteData, output_dir: Path, log) -> None:
     """Пише index.html для кожної мови: українська в корені, решта — у /<мова>/."""
     environment = _create_environment()
     template = environment.get_template("page.html")
-    build_stamp = datetime.datetime.now(datetime.UTC).strftime("%Y%m%d%H%M")
+    now = datetime.datetime.now(datetime.UTC)
+    grant_logo = _existing_grant_logo(data.site, log)
 
     for language in config.LANGUAGES:
-        context = _build_context(site, strings, pieces, parts, score, images, site_url, language)
-        context["build_stamp"] = build_stamp  # додається до адрес стилів і скриптів, щоб обійти кеш
+        context = _build_context(data, language)
+        context["grant_logo"] = grant_logo
+        context["year"] = now.year
+        context["build_stamp"] = now.strftime("%Y%m%d%H%M")  # додається до адрес стилів і скриптів проти кешу
         html = template.render(**context)
         destination = output_dir / _page_path(language).lstrip("/") / "index.html"
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -81,19 +88,21 @@ def _create_environment() -> jinja2.Environment:
     return environment
 
 
-def _build_context(
-    site: dict,
-    strings: dict,
-    pieces: list[dict],
-    parts: list[dict],
-    score: Score | None,
-    images: dict,
-    site_url: str,
-    language: str,
-) -> dict:
+def _existing_grant_logo(site: dict, log) -> str:
+    """Адреса логотипа грантодавця або порожній рядок, якщо файла немає (тоді блок без картинки)."""
+    url = site.get("grant_logo") or ""
+    if url and not media_file(url):
+        log(f"УВАГА: логотип грантодавця не знайдено: {url} — блок підтримки буде без картинки")
+        return ""
+    return url
+
+
+def _build_context(data: SiteData, language: str) -> dict:
     """Усе, що потрібно шаблону page.html для однієї мови."""
+    site, pieces, score, images = data.site, data.pieces, data.score, data.images
+    # Сайт двомовний: «інша мова» — та, на яку веде перемикач у шапці.
     other_language = next(code for code in config.LANGUAGES if code != language)
-    ui = strings[language]
+    ui = data.strings[language]
     text = lambda key: localized(site, key, language)  # noqa: E731 — коротке ім'я для десятка викликів нижче
 
     title, subtitle, ensemble, author = text("title"), text("subtitle"), text("ensemble"), text("author")
@@ -103,7 +112,7 @@ def _build_context(
     return {
         "language": language,
         "ui": ui,
-        "site_url": site_url,
+        "site_url": data.site_url,
         "page_path": _page_path(language),
         "page_paths": {code: _page_path(code) for code in config.LANGUAGES},
         "other_language": other_language,
@@ -125,7 +134,7 @@ def _build_context(
         "facts": _facts(ui, len(pieces), score.page_count if score else 0, language),
         # твори, ноти, файли
         "pieces": localized_pieces,
-        "parts": [dict(part, name=part[f"name_{language}"]) for part in parts],
+        "parts": [dict(part, name=part[f"name_{language}"]) for part in data.parts],
         "score": score,
         "images": images,
         # зв'язок і вихідні дані
@@ -133,7 +142,6 @@ def _build_context(
         "mail_app_link": _mail_app_link(email, ui["mail_subject"]),
         "gmail_link": _gmail_link(email, ui["mail_subject"]),
         "credits": parse_credits(text("credits")),
-        "grant_logo": site.get("grant_logo") or "",
         "grant_html": markdown_to_html(text("grant_text")),
         # дані для скриптів сторінки
         "page_data_json": _page_data_json(ui, title, subtitle, author, images, localized_pieces),
@@ -167,7 +175,7 @@ def _counted_word(count: int, forms: list[str], language: str) -> str:
 
 
 def _page_data_json(ui: dict, title: str, subtitle: str, author: str, images: dict, pieces: list[dict]) -> str:
-    """JSON, який читають скрипти сторінки (програвач, форма): тексти кнопок і список записів."""
+    """JSON, який читають скрипти сторінки: тексти кнопок і список записів для програвача."""
     data = {
         "strings": {key: ui[key] for key in STRINGS_FOR_SCRIPTS},
         "album": f"{title} {subtitle}".strip(),

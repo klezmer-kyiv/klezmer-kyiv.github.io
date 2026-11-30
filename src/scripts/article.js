@@ -1,6 +1,9 @@
 /**
  * Довга вступна стаття: показуємо перші абзаци й кнопку «Читати повністю».
- * Без JavaScript стаття просто видна цілком.
+ * Без JavaScript стаття просто видна цілком, а кнопка лишається схованою.
+ *
+ * Розмітка — sections/about.html: data-article — стаття, data-article-toggle — кнопка
+ * (з підписом у data-label), data-signature — підпис авторки.
  */
 import { select, selectAll, scrollBehavior } from "./dom.js";
 
@@ -9,22 +12,24 @@ const MIN_PARAGRAPHS_TO_FOLD = 7; // коротшу статтю не згорт
 
 export function initArticleFold(strings) {
   const article = select("[data-article]");
-  if (!article) return;
+  const button = select("[data-article-toggle]");
+  if (!article || !button) return;
 
-  const paragraphs = selectAll(":scope > p:not(.sign)", article);
+  const paragraphs = selectAll(":scope > p:not([data-signature])", article);
   if (paragraphs.length < MIN_PARAGRAPHS_TO_FOLD) return;
 
   const lastVisible = paragraphs[VISIBLE_PARAGRAPHS - 1];
-  const hiddenParagraphs = paragraphs.slice(VISIBLE_PARAGRAPHS);
-  const signature = select(".sign", article);
-  const button = createToggleButton(strings.read_more);
+  // Ховаємо все, що йде після останнього видимого абзацу: абзаци, списки, цитати, підпис.
+  const foldedElements = selectAll(":scope > *", article).filter(
+    (element) => element !== button && lastVisible.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+  const label = select("[data-label]", button);
 
   function setExpanded(expanded) {
     lastVisible.classList.toggle("is-fading", !expanded);
-    hiddenParagraphs.forEach((paragraph) => (paragraph.hidden = !expanded));
-    if (signature) signature.hidden = !expanded;
+    foldedElements.forEach((element) => (element.hidden = !expanded));
     button.setAttribute("aria-expanded", String(expanded));
-    select("span", button).textContent = expanded ? strings.read_less : strings.read_more;
+    label.textContent = expanded ? strings.read_less : strings.read_more;
     // Згорнута: кнопка одразу під видимими абзацами. Розгорнута: у самому кінці статті.
     if (expanded) article.append(button);
     else lastVisible.after(button);
@@ -36,15 +41,6 @@ export function initArticleFold(strings) {
     if (!expand) article.scrollIntoView({ behavior: scrollBehavior });
   });
 
+  button.hidden = false;
   setExpanded(false);
-}
-
-function createToggleButton(label) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "more";
-  button.innerHTML =
-    `<span>${label}</span>` +
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-  return button;
 }

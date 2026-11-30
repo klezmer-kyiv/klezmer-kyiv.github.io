@@ -83,6 +83,7 @@ uk:
   # вихідні дані й підтримка
   colophon_kicker: Видання
   grant_kicker: Підтримка
+  grant_logo_alt: Логотипи організацій, що підтримали видання
 
 en:
   language_switch: UA
@@ -157,3 +158,4 @@ en:
 
   colophon_kicker: Edition
   grant_kicker: Supported by
+  grant_logo_alt: Logos of the organisations that supported the edition

@@ -4,10 +4,13 @@
  *   header.js        шапка, паралакс першого екрана, активний пункт меню
  *   reveal.js        плавна поява блоків під час прокручування
  *   article.js       згортання довгої вступної статті
- *   player.js        програвач плюс/мінус (waveform.js малює хвилю запису)
+ *   player.js        програвач плюс/мінус: інтерфейс
+ *     playback.js      … стан і керування звуком
+ *     waveform.js      … малювання хвилі запису
  *   score-viewer.js  стрічка сторінок нот
  *   lightbox.js      сторінка нот на весь екран
  *   copy-address.js  кнопка «Скопіювати адресу» в розділі «Зв'язок»
+ *   dom.js           дрібні спільні помічники
  *
  * Дані сторінки (тексти кнопок, список записів) збирач кладе в <script id="page-data">.
  */
@@ -22,14 +25,25 @@ import { initCopyAddress } from "./copy-address.js";
 
 const pageData = readPageData();
 
-initHeader();
-initReveal();
-initArticleFold(pageData.strings);
-initPlayer(pageData);
-
-const scoreViewer = initScoreViewer();
-if (scoreViewer) {
-  initLightbox(scoreViewer);
+/**
+ * Вмикає одну частину сторінки. Помилка в ній не зупиняє решту:
+ * якщо, скажімо, зламається шапка, програвач і ноти все одно працюватимуть.
+ */
+function start(name, init) {
+  try {
+    return init();
+  } catch (error) {
+    console.error(`Не вдалося ввімкнути «${name}».`, error);
+    return null;
+  }
 }
 
-initCopyAddress(pageData.strings);
+start("поява блоків", () => initReveal());
+start("шапка", () => initHeader());
+start("стаття", () => initArticleFold(pageData.strings));
+start("програвач", () => initPlayer(pageData));
+const scoreViewer = start("ноти", () => initScoreViewer());
+if (scoreViewer) {
+  start("лупа", () => initLightbox(scoreViewer));
+}
+start("копіювання адреси", () => initCopyAddress(pageData.strings));

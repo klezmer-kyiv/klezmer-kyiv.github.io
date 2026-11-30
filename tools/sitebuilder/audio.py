@@ -54,7 +54,9 @@ def _loudness_bars(samples: array.array, bar_count: int) -> list[float]:
 def analyse(path: Path) -> dict:
     """Тривалість (секунди) і хвиля запису: {'duration': 212.95, 'peaks': [0.31, …]}."""
     config.CACHE_DIR.mkdir(exist_ok=True)
-    cache_file = config.CACHE_DIR / f"waveform-v{config.WAVEFORM_CACHE_VERSION}-{file_sha1(path)}.json"
+    # У назві файла кешу — налаштування хвилі: змінили їх у config.py — хвилі перерахуються.
+    settings = f"v{config.WAVEFORM_CACHE_VERSION}-b{config.WAVEFORM_BAR_COUNT}-r{config.WAVEFORM_SAMPLE_RATE_HZ}"
+    cache_file = config.CACHE_DIR / f"waveform-{settings}-{file_sha1(path)}.json"
     if cache_file.exists():
         return json.loads(cache_file.read_text(encoding="utf-8"))
 

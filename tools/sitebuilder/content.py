@@ -18,14 +18,16 @@ def load_yaml(path: Path) -> dict:
 def media_file(url: str | None) -> Path | None:
     """Перетворює адресу з адмінки ('/media/pdf/x.pdf') на шлях до файла.
 
-    Повертає None, якщо адреса порожня або файла немає, — тоді сайт просто
-    не показує відповідну кнопку, а збірка не падає.
+    Повертає None, якщо адреса порожня, файла немає або він лежить поза media/
+    (у готовий сайт копіюється лише ця тека), — тоді сайт просто не показує
+    відповідну кнопку, а збірка не падає.
     """
     if not url or not isinstance(url, str):
         return None
     relative = unquote(url.split("?")[0]).lstrip("/")
-    path = config.ROOT / relative
-    return path if path.is_file() else None
+    path = (config.ROOT / relative).resolve()
+    inside_media = config.MEDIA_DIR.resolve() in path.parents
+    return path if inside_media and path.is_file() else None
 
 
 def file_sha1(path: Path) -> str:

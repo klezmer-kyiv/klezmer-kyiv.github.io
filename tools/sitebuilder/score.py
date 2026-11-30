@@ -68,25 +68,29 @@ class Score:
 
 def load_score(pdf_path: Path, url: str, output_dir: Path) -> Score:
     """Рендерить сторінки PDF і складає карту збірки."""
-    document = pymupdf.open(pdf_path)
     score = Score(url=url, size_bytes=pdf_path.stat().st_size)
-    score.pages = _render_pages(document, file_sha1(pdf_path), output_dir)
-    page_texts = [page.get_text() for page in document]
+    with pymupdf.open(pdf_path) as document:
+        score.pages = _render_pages(document, file_sha1(pdf_path), output_dir)
+        page_texts = [page.get_text() for page in document]
     score.title_lines = _collect_title_lines(page_texts)
     score.last_score_page = _find_last_score_page(page_texts)
     score.parts_first_page, score.parts_last_page = _find_parts_range(page_texts, score.last_score_page)
     return score
 
 
-def find_piece_start_pages(score: Score, pieces: list[dict]) -> dict[int, int]:
+def find_piece_start_pages(score: Score, pieces: dict[int, dict], taken_pages: set[int]) -> dict[int, int]:
     """Зіставляє твори зі змісту з їхніми першими сторінками в партитурі.
 
-    Повертає {індекс твору: номер сторінки}. Порівнюються назви українською й англійською
-    (українська — через транслітерацію) з кожним рядком стартових сторінок; найкращі збіги
-    розбираються першими, одна сторінка дістається лише одному твору.
+    pieces — {індекс твору: запис зі змісту}; taken_pages — сторінки, уже зайняті іншими творами
+    (вказані вручну), їх автоматика не чіпає. Повертає {індекс твору: номер сторінки}; твору,
+    якого не знайдено, у результаті немає.
+
+    Порівнюються назви українською й англійською (українська — через транслітерацію) з кожним
+    рядком стартових сторінок. Найкращі збіги розбираються першими, одна сторінка дістається
+    лише одному твору.
     """
     candidates = []
-    for piece_index, piece in enumerate(pieces):
+    for piece_index, piece in pieces.items():
         names = {_normalize_title(piece.get("title_uk")), _normalize_title(piece.get("title_en"))} - {""}
         for page_number, line in score.title_lines:
             similarity = max(
@@ -97,11 +101,13 @@ def find_piece_start_pages(score: Score, pieces: list[dict]) -> dict[int, int]:
                 candidates.append((similarity, piece_index, page_number))
 
     start_pages: dict[int, int] = {}
-    taken_pages: set[int] = set()
-    for _, piece_index, page_number in sorted(candidates, reverse=True):
-        if piece_index not in start_pages and page_number not in taken_pages:
+    taken = set(taken_pages)
+    # Спершу найсхожіші назви; за однакової схожості — твір і сторінка, що йдуть раніше.
+    by_best_match = sorted(candidates, key=lambda candidate: (-candidate[0], candidate[1], candidate[2]))
+    for _, piece_index, page_number in by_best_match:
+        if piece_index not in start_pages and page_number not in taken:
             start_pages[piece_index] = page_number
-            taken_pages.add(page_number)
+            taken.add(page_number)
     return start_pages
 
 
@@ -112,7 +118,9 @@ def _render_pages(document: pymupdf.Document, pdf_hash: str, output_dir: Path) -
     """Кожну сторінку PDF зберігає картинкою двох ширин; готові картинки бере з кешу."""
     version_dir = pdf_hash[:8]  # нова версія PDF → нова тека, старі картинки не лишаються в кеші браузера
     site_dir = output_dir / "score" / version_dir
-    cache_dir = config.CACHE_DIR / "score" / version_dir
+    # У назві теки кешу — ще й налаштування рендеру: змінили їх у config.py — картинки перемалюються.
+    render_settings = f"g{config.SCORE_PAGE_GRAY_LEVELS}-q{config.WEBP_QUALITY}"
+    cache_dir = config.CACHE_DIR / "score" / f"{version_dir}-{render_settings}"
     site_dir.mkdir(parents=True, exist_ok=True)
     cache_dir.mkdir(parents=True, exist_ok=True)
 
@@ -154,7 +162,13 @@ def _render_page(page: pymupdf.Page, width_px: int, destination: Path, in_color:
 
 
 def _collect_title_lines(page_texts: list[str]) -> list[tuple[int, str]]:
-    """Рядки стартових сторінок партитури, серед яких шукатимемо назви творів."""
+    """Рядки стартових сторінок партитури, серед яких шукатимемо назви творів.
+
+    Стартова сторінка твору має і повні підписи інструментів (перша система), і скорочені (наступні
+    системи). Вимога скорочених відсіює титул і вихідні дані, де теж написано «Violin … Piano».
+    Обмеження: твір, чия перша сторінка вміщує лише одну систему, так не знайдеться — тоді йому
+    треба вказати start_page вручну.
+    """
     lines = []
     for index, text in enumerate(page_texts):
         is_start_of_piece = all(pattern.search(text) for pattern in _FULL_INSTRUMENT_NAMES)
@@ -172,12 +186,12 @@ def _find_last_score_page(page_texts: list[str]) -> int:
 def _find_parts_range(page_texts: list[str], last_score_page: int) -> tuple[int, int]:
     """Нотні сторінки після партитури — це партії. Повертає (перша, остання) або (0, 0)."""
     part_pages = [
-        index + 1 for index, text in enumerate(page_texts) if index + 1 > last_score_page and _is_music_page(text)
+        index + 1 for index, text in enumerate(page_texts) if index + 1 > last_score_page and is_music_page(text)
     ]
     return (min(part_pages), max(part_pages)) if part_pages else (0, 0)
 
 
-def _is_music_page(text: str) -> bool:
+def is_music_page(text: str) -> bool:
     """На нотній сторінці кілька окремих рядків із номерами тактів; на титулах і в текстах їх немає."""
     bar_numbers = sum(1 for line in text.splitlines() if _BAR_NUMBER_LINE.match(line.strip()))
     return bar_numbers >= config.MIN_BAR_NUMBERS_ON_MUSIC_PAGE

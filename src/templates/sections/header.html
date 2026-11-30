@@ -1,18 +1,18 @@
 {# Шапка: позначка з назвою, меню розділів, перемикач мови. #}
 {% import "widgets/icons.html" as icon %}
-<header class="hd" id="site-header">
-  <div class="wrap hd__in">
-    <a class="hd__mark" href="#top" aria-label="{{ title }} {{ subtitle }}">
-      <span class="hd__glyph">{{ icon.note() }}</span>
-      <span class="hd__name">{{ title }}</span>
+<header class="site-header" id="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-header__mark" href="#top" aria-label="{{ title }} {{ subtitle }}">
+      <span class="site-header__glyph">{{ icon.note() }}</span>
+      <span class="site-header__name">{{ title }}</span>
     </a>
-    <nav class="hd__nav" aria-label="{{ ui.menu }}">
+    <nav class="site-header__nav" aria-label="{{ ui.menu }}" data-menu>
       <a href="#about">{{ ui.nav_about }}</a>
       <a href="#pieces">{{ ui.nav_pieces }}</a>
       {% if score %}<a href="#score">{{ ui.nav_score }}</a>{% endif %}
       <a href="#download">{{ ui.nav_download }}</a>
       {% if email %}<a href="#contact">{{ ui.nav_contact }}</a>{% endif %}
     </nav>
-    <a class="hd__lang" href="{{ other_page_path }}" hreflang="{{ other_language }}" lang="{{ other_language }}">{{ ui.language_switch }}</a>
+    <a class="site-header__lang" href="{{ other_page_path }}" hreflang="{{ other_language }}" lang="{{ other_language }}">{{ ui.language_switch }}</a>
   </div>
 </header>

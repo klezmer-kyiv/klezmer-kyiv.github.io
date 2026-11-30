@@ -6,28 +6,40 @@
  * скрипт лише рахує, яка сторінка зараз перша на екрані, і оновлює лічильник та мітки.
  *
  * Номери сторінок усюди рахуються від 1, як у PDF.
+ *
+ * Елементи шукаються за атрибутами data-… (див. sections/score.html):
+ *   data-score-track — стрічка, data-score-page — сторінка, data-zoom-page="N" — кнопка лупи,
+ *   data-page-chip (+ data-from, data-to) — мітка твору, data-page-slider — повзунок,
+ *   data-open-score-page="N" — кнопка «Ноти» в розділі «Твори».
  */
 import { select, selectAll, clamp, scrollBehavior } from "./dom.js";
 
 const CHIP_SCROLL_PADDING_PX = 12; // щоб активна мітка не тулилась до краю
 
 /**
- * @returns {{pageCount: number, largeImageUrl: (page: number) => string, goToPage: Function} | null}
- *          інтерфейс для лупи (lightbox.js) або null, якщо розділу нот на сторінці немає
+ * @returns {null | {
+ *   pageCount: number,
+ *   goToPage: (page: number, options?: {smooth?: boolean}) => void,
+ *   largeImageUrl: (page: number) => string,
+ *   pageLabel: (page: number) => string,
+ *   onZoomRequest: (callback: (page: number) => void) => void,
+ * }} інтерфейс для лупи (lightbox.js); null — розділу нот на сторінці немає.
+ *    Усі номери сторінок — від 1.
  */
 export function initScoreViewer() {
   const viewer = select("#score-viewer");
   if (!viewer) return null;
 
-  const track = select(".sv__track", viewer);
-  const pageFigures = selectAll(".sv__pg", viewer);
+  const track = select("[data-score-track]", viewer);
+  const pageFigures = selectAll("[data-score-page]", viewer);
   const pageCount = pageFigures.length;
   const previousButton = select("[data-previous]", viewer);
   const nextButton = select("[data-next]", viewer);
   const currentPageLabel = select("[data-current-page]", viewer);
-  const rangeInput = select(".sv__range", viewer);
-  const chips = selectAll(".chip", viewer);
-  const chipsRow = select(".sv__chips", viewer);
+  const slider = select("[data-page-slider]", viewer);
+  const chips = selectAll("[data-page-chip]", viewer);
+  const chipsRow = select("[data-chips]", viewer);
+  const pageImage = (page) => select("img", pageFigures[page - 1]);
 
   /** Відстань між початками сусідніх сторінок = ширина сторінки + проміжок. */
   const pageStepPx = () =>
@@ -39,14 +51,15 @@ export function initScoreViewer() {
 
   function goToPage(page, { smooth = true } = {}) {
     const target = clamp(page, 1, pageCount);
-    track.scrollTo({ left: (target - 1) * pageStepPx(), behavior: smooth ? scrollBehavior : "auto" });
+    // "instant", а не "auto": стрічка має в CSS плавне прокручування, і "auto" його успадкував би.
+    track.scrollTo({ left: (target - 1) * pageStepPx(), behavior: smooth ? scrollBehavior : "instant" });
   }
 
   function updateIndicators() {
     const first = firstVisiblePage();
     const last = Math.min(pageCount, first + pagesPerView() - 1);
     currentPageLabel.textContent = last > first ? `${first}–${last}` : String(first);
-    if (document.activeElement !== rangeInput) rangeInput.value = String(first);
+    if (document.activeElement !== slider) slider.value = String(first);
     previousButton.disabled = first <= 1;
     nextButton.disabled = last >= pageCount;
     highlightChip(first);
@@ -89,20 +102,20 @@ export function initScoreViewer() {
 
   previousButton.addEventListener("click", () => goToPage(firstVisiblePage() - pagesPerView()));
   nextButton.addEventListener("click", () => goToPage(firstVisiblePage() + pagesPerView()));
-  rangeInput.addEventListener("input", () => goToPage(Number(rangeInput.value), { smooth: false }));
+  slider.addEventListener("input", () => goToPage(Number(slider.value), { smooth: false }));
   track.addEventListener("keydown", (event) => {
     if (event.key === "ArrowRight") goToPage(firstVisiblePage() + pagesPerView());
     else if (event.key === "ArrowLeft") goToPage(firstVisiblePage() - pagesPerView());
     else return;
     event.preventDefault();
   });
-  chips.forEach((chip) => chip.addEventListener("click", () => goToPage(Number(chip.dataset.gotoPage))));
+  chips.forEach((chip) => chip.addEventListener("click", () => goToPage(Number(chip.dataset.from))));
 
   // Кнопка «Ноти» в рядку твору (розділ «Твори»): прокручує до переглядача й відкриває потрібну сторінку.
-  for (const button of selectAll(".pc [data-goto-page]")) {
+  for (const button of selectAll("[data-open-score-page]")) {
     button.addEventListener("click", () => {
       select("#score").scrollIntoView({ behavior: scrollBehavior });
-      goToPage(Number(button.dataset.gotoPage), { smooth: false });
+      goToPage(Number(button.dataset.openScorePage), { smooth: false });
     });
   }
 
@@ -112,11 +125,12 @@ export function initScoreViewer() {
   return {
     pageCount,
     goToPage,
-    largeImageUrl: (page) => select("img", pageFigures[page - 1]).dataset.large,
+    largeImageUrl: (page) => pageImage(page).dataset.large,
+    pageLabel: (page) => pageImage(page).alt,
     onZoomRequest(callback) {
-      selectAll(".sv__zoom", viewer).forEach((button, index) =>
-        button.addEventListener("click", () => callback(index + 1)),
-      );
+      for (const button of selectAll("[data-zoom-page]", viewer)) {
+        button.addEventListener("click", () => callback(Number(button.dataset.zoomPage)));
+      }
     },
   };
 }

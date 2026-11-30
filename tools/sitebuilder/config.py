@@ -23,7 +23,6 @@ CACHE_DIR = ROOT / "_cache"  # відрендерені сторінки нот 
 DEFAULT_SITE_URL = "https://klezmer-kyiv.github.io"
 LANGUAGES = ("uk", "en")
 DEFAULT_LANGUAGE = "uk"  # її сторінка лежить у корені сайту, решта — у /<мова>/
-KYIV_UTC_OFFSET_HOURS = 2
 
 # ---------- зв'язок ----------
 # Адреса, за якою Gmail відкриває вікно нового листа; до неї додаються отримувач (to) і тема (su).
@@ -53,3 +52,7 @@ HERO_WIDTHS_PX = (1600, 900)
 COVER_PREVIEW_WIDTH_PX = 700
 SOCIAL_IMAGE_SIZE_PX = (1200, 630)  # картинка для посилань у соцмережах і месенджерах
 WEBP_QUALITY = 84
+JPEG_QUALITY = 86
+SOCIAL_COVER_HEIGHT_PX = 560  # висота обкладинки на картинці для соцмереж
+SOCIAL_COVER_RIGHT_MARGIN_PX = 70
+SOCIAL_BACKGROUND_BLUR_PX = 2  # легке розмиття картини, щоб обкладинка поверх неї читалась

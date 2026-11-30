@@ -12,10 +12,11 @@ permissions:
   pages: write
   id-token: write
 
-# Якщо під час збірки прийшла нова зміна, стару збірку скасовуємо — публікується лише остання.
+# Публікації йдуть по черзі. Розпочату не перериваємо (обірвана публікація може лишити сайт
+# у проміжному стані); якщо за цей час прийшло кілька змін, після неї збереться лише найновіша.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -31,6 +32,12 @@ jobs:
           cache: pip
       - name: Залежності
         run: pip install -r requirements.txt
+      # Відрендерені сторінки нот і хвилі записів: без кешу кожна збірка малює їх заново.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: _cache
+          key: build-cache-${{ hashFiles('media/pdf/**', 'media/audio/**', 'tools/sitebuilder/config.py') }}
+          restore-keys: build-cache-
       # Крок повертає справжню адресу сайту з налаштувань Pages. Коли до сайту підключать
       # власний домен, тут з'явиться він, і посилання в сторінках оновляться без правок коду.
       - id: pages

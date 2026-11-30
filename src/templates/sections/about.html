@@ -1,4 +1,5 @@
 {# «Про збірку»: ліворуч обкладинка й цифри, праворуч анотація та стаття упорядниці. #}
+{% import "widgets/icons.html" as icon %}
 <section class="about paper" id="about">
   <div class="wrap about__grid">
 
@@ -23,16 +24,19 @@
       </div>
       {% endif %}
 
-      {# Довгу статтю скрипт article.js згортає після кількох абзаців. #}
+      {# Довгу статтю скрипт article.js згортає після кількох абзаців і показує кнопку. #}
       <article class="prose" data-article>
         <h3 class="prose__label">{{ ui.intro_label }}</h3>
         {{ intro_html|safe }}
         {% if author %}
-        <p class="sign">
+        <p class="sign" data-signature>
           <span class="sign__name">{{ author }}</span>
           <span class="sign__role">{{ author_role }}</span>
         </p>
         {% endif %}
+        <button type="button" class="read-more" data-article-toggle aria-expanded="false" hidden>
+          <span data-label>{{ ui.read_more }}</span>{{ icon.arrow_down() }}
+        </button>
       </article>
     </div>
 
