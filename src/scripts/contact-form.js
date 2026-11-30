@@ -1,88 +1,52 @@
 /**
- * Форма зв'язку. Повідомлення має дійти на пошту упорядниці, а сайт не має власного сервера,
- * тому є два шляхи:
+ * Форма зв'язку — це зручний спосіб написати упорядниці листа.
  *
- *   1. Через сервіс пересилання Web3Forms — у фоні, відвідувач лишається на сторінці.
- *      Працює, коли в змісті сайту вказано ключ форми (поле contact_form_key у content/site.yml).
- *   2. Через поштову програму відвідувача — форма відкриває в ній готовий лист
- *      (адресат, тема й текст уже заповнені), лишається натиснути «Надіслати».
- *      Використовується, коли ключа немає, і як запасний шлях, якщо сервіс не відповів.
+ * Сайт нічого не зберігає й нікуди не надсилає сам: форма складає лист (адресат, тема, текст)
+ * і відкриває його в поштовій програмі відвідувача — лишається натиснути «Надіслати».
+ * Лист приходить на пошту упорядниці як звичайний, і відповісти на нього можна кнопкою «Відповісти».
  *
- * Адресу сервісу, ключ і пошту збирач кладе в атрибути data-… форми (sections/contact.html).
+ * Для тих, у кого поштова програма не налаштована, поруч є кнопка «Скопіювати адресу».
  */
 import { select } from "./dom.js";
 
-const RELAY_TIMEOUT_MS = 15000; // довше відвідувач чекати не буде — переходимо на запасний шлях
+const COPIED_NOTE_DURATION_MS = 2500; // скільки тримається підпис «Адресу скопійовано»
 
 export function initContactForm(strings) {
   const form = select("[data-contact-form]");
   if (!form) return;
 
+  const { recipient, subject } = form.dataset;
   const status = select("[data-form-status]", form);
-  const submitButton = select('button[type="submit"]', form);
-  const { relayEndpoint, accessKey, recipient, subject } = form.dataset;
 
-  function showStatus(text, kind) {
-    status.textContent = text;
-    status.dataset.kind = kind; // "progress" | "success" | "note" — за ним CSS обирає колір
-  }
-
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     const fields = Object.fromEntries(new FormData(form));
+    location.href = buildMailLink(recipient, `${subject} — ${fields.topic}`, composeLetter(fields));
+    status.textContent = strings.form_opened;
+  });
 
-    // Поле-пастку заповнюють лише боти: вдаємо успіх і нічого не надсилаємо.
-    if (fields.botcheck) {
-      showStatus(strings.form_sent, "success");
-      return;
-    }
-
-    if (!accessKey) {
-      openInMailApp(recipient, subject, fields);
-      showStatus(strings.form_mail_app, "note");
-      return;
-    }
-
-    submitButton.disabled = true;
-    showStatus(strings.form_sending, "progress");
+  const copyButton = select("[data-copy-address]");
+  copyButton?.addEventListener("click", async () => {
+    const label = copyButton.textContent;
     try {
-      await sendThroughRelay(relayEndpoint, accessKey, subject, fields);
-      form.reset();
-      showStatus(strings.form_sent, "success");
-    } catch (error) {
-      console.error("Форма зв'язку: сервіс пересилання не спрацював, відкриваємо поштову програму.", error);
-      openInMailApp(recipient, subject, fields);
-      showStatus(strings.form_mail_app, "note");
-    } finally {
-      submitButton.disabled = false;
+      await navigator.clipboard.writeText(recipient);
+      copyButton.textContent = strings.address_copied;
+      setTimeout(() => (copyButton.textContent = label), COPIED_NOTE_DURATION_MS);
+    } catch {
+      // Браузер не дав доступу до буфера обміну — адресу видно поруч, її можна виділити вручну.
     }
   });
 }
 
-/** Надсилає повідомлення через Web3Forms; кидає помилку, якщо сервіс відмовив або не встиг відповісти. */
-async function sendThroughRelay(endpoint, accessKey, subject, fields) {
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      access_key: accessKey,
-      subject: `${subject} — ${fields.topic}`,
-      from_name: fields.name,
-      name: fields.name,
-      email: fields.email, // на цю адресу упорядниця відповість кнопкою «Відповісти»
-      topic: fields.topic,
-      message: fields.message,
-    }),
-    signal: AbortSignal.timeout(RELAY_TIMEOUT_MS),
-  });
-  const result = await response.json();
-  if (!response.ok || !result.success) throw new Error(result.message || response.statusText);
+/** Текст листа: повідомлення і, якщо відвідувач назвався, підпис. */
+function composeLetter(fields) {
+  const name = (fields.name || "").trim();
+  return name ? `${fields.message}\n\n${name}` : fields.message;
 }
 
-/** Відкриває поштову програму відвідувача з готовим листом. */
-function openInMailApp(recipient, subject, fields) {
-  const body = `${fields.message}\n\n${fields.name}\n${fields.email}`;
-  const query = new URLSearchParams({ subject: `${subject} — ${fields.topic}`, body });
+/** Посилання mailto:, яке відкриває поштову програму з готовим листом. */
+function buildMailLink(recipient, subject, body) {
+  const query = new URLSearchParams({ subject, body }).toString();
   // URLSearchParams кодує пробіл як «+», а поштові програми чекають «%20».
-  location.href = `mailto:${recipient}?${query.toString().replace(/\+/g, "%20")}`;
+  return `mailto:${recipient}?${query.replace(/\+/g, "%20")}`;
 }

@@ -24,8 +24,27 @@
   font-weight: 500;
 }
 .contact__direct {
-  margin: 18px 0 0;
-  font-size: 15px;
+  margin: 22px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  font-size: 17px;
+}
+.contact__copy {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(26, 25, 24, 0.45);
+  border-radius: 999px;
+  font: 600 12px/1 var(--f-t);
+  letter-spacing: 0.04em;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.contact__copy:hover {
+  background: var(--acc-ink);
+  color: var(--acc);
 }
 .contact__direct a {
   font-weight: 600;
@@ -79,14 +98,6 @@
 .form textarea:hover {
   border-color: var(--p-ink-3);
 }
-/* Пастка для ботів: людина цього поля не бачить (див. sections/contact.html). */
-.form .form__trap {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
 .form__foot {
   grid-column: 1 / -1;
   display: flex;
@@ -100,23 +111,12 @@
 .form__foot .btn:hover svg {
   transform: translateX(3px);
 }
-.form__foot .btn:disabled {
-  opacity: 0.55;
-  cursor: progress;
-  transform: none;
-}
 .form__status {
   margin: 0;
   flex: 1;
   min-width: 200px;
   font: 500 14px/1.4 var(--f-t);
   color: var(--p-ink-2);
-}
-.form__status[data-kind="success"] {
-  color: #2f6b3a;
-}
-.form__status[data-kind="note"] {
-  color: var(--p-ink);
 }
 
 /* ---------- вихідні дані та підтримка ---------- */

@@ -1,12 +1,10 @@
 {#
-  «Зв'язок»: форма, з якої повідомлення приходить на пошту упорядниці (поле email у content/site.yml).
+  «Зв'язок»: як написати упорядниці на пошту (поле email у content/site.yml).
 
-  Власного сервера сайт не має, тому надсилання робить scripts/contact-form.js:
-    • якщо задано ключ форми (contact_form_key) — у фоні через сервіс Web3Forms;
-    • якщо ключа немає або сервіс не відповів — відкриває поштову програму відвідувача з готовим листом.
-  Без JavaScript спрацює звичайний action форми — теж через поштову програму.
-
-  Поле botcheck — пастка для ботів: людина його не бачить і лишає порожнім.
+  Сайт нічого не збирає й не надсилає сам. Форма лише складає лист і відкриває його
+  в поштовій програмі відвідувача (scripts/contact-form.js); надсилає його сам відвідувач
+  зі своєї скриньки. Тому поля «ваша пошта» тут немає — вона й так буде в листі.
+  Без JavaScript спрацює action форми — теж через поштову програму.
 #}
 {% import "widgets/icons.html" as icon %}
 <section class="contact" id="contact">
@@ -16,26 +14,21 @@
       <p class="kicker">{{ ui.contact_kicker }}</p>
       <h2 class="h2 h2--sm">{{ ui.contact_heading }}</h2>
       <p class="contact__text">{{ ui.contact_text }}</p>
-      <p class="contact__direct">{{ ui.contact_or_email }} <a href="mailto:{{ email }}">{{ email }}</a></p>
+      <p class="contact__direct">
+        <a href="mailto:{{ email }}">{{ email }}</a>
+        <button type="button" class="contact__copy" data-copy-address>{{ ui.copy_address }}</button>
+      </p>
     </div>
 
     <form class="form" action="mailto:{{ email }}" method="post" enctype="text/plain" data-reveal
           data-contact-form
           data-recipient="{{ email }}"
-          data-subject="{{ ui.form_subject }}"
-          data-relay-endpoint="{{ contact_form_endpoint }}"
-          data-access-key="{{ contact_form_key }}">
-      <input class="form__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-
+          data-subject="{{ ui.form_subject }}">
       <label class="form__field">
         <span>{{ ui.form_name }}</span>
-        <input type="text" name="name" autocomplete="name" required maxlength="100">
+        <input type="text" name="name" autocomplete="name" maxlength="100">
       </label>
       <label class="form__field">
-        <span>{{ ui.form_email }}</span>
-        <input type="email" name="email" autocomplete="email" required maxlength="150">
-      </label>
-      <label class="form__field form__field--wide">
         <span>{{ ui.form_topic }}</span>
         <select name="topic">
           <option>{{ ui.form_topic_print }}</option>
@@ -50,7 +43,7 @@
 
       <div class="form__foot">
         <button class="btn btn--ink" type="submit">{{ ui.form_send }}{{ icon.send() }}</button>
-        <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+        <p class="form__status" data-form-status role="status" aria-live="polite">{{ ui.form_hint }}</p>
       </div>
     </form>
 

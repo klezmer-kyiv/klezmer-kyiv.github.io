@@ -120,8 +120,6 @@ def _build_context(
         "images": images,
         # зв'язок і вихідні дані
         "email": email,
-        "contact_form_endpoint": config.CONTACT_FORM_ENDPOINT,
-        "contact_form_key": (site.get("contact_form_key") or "").strip(),
         "credits": parse_credits(text("credits")),
         "grant_logo": site.get("grant_logo") or "",
         "grant_html": markdown_to_html(text("grant_text")),
@@ -149,8 +147,8 @@ def _counted_word(count: int, forms: list[str], language: str) -> str:
 def _page_data_json(ui: dict, title: str, subtitle: str, author: str, images: dict, pieces: list[dict]) -> str:
     """JSON, який читають скрипти сторінки (програвач, форма): тексти кнопок і список записів."""
     data = {
-        "strings": {key: ui[key] for key in ("play", "pause", "read_more", "read_less",
-                                             "form_sending", "form_sent", "form_mail_app")},
+        "strings": {key: ui[key] for key in ("play", "pause", "read_more", "read_less", "form_opened", "address_copied")
+        },
         "album": f"{title} {subtitle}".strip(),
         "artist": author,
         "cover": images["cover"],

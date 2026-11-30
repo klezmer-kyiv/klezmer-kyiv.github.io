@@ -70,20 +70,19 @@ uk:
   # зв'язок
   contact_kicker: Зв'язок
   contact_heading: Друкована збірка та запитання
-  contact_text: Хочете отримати збірку на папері або маєте запитання щодо нот? Напишіть — відповімо на вашу пошту.
-  contact_or_email: "Або напишіть напряму:"
+  contact_text: Хочете отримати збірку на папері або маєте запитання щодо нот? Напишіть листа — відповідь прийде на вашу пошту.
+  copy_address: Скопіювати адресу
+  address_copied: Адресу скопійовано
   form_name: Ваше ім'я
-  form_email: Ваша пошта
   form_topic: Тема
   form_topic_print: Замовити друковану збірку
   form_topic_question: Запитання про збірку
   form_topic_other: Інше
   form_message: Повідомлення
-  form_send: Надіслати
-  form_sending: Надсилаємо…
-  form_sent: Дякуємо! Повідомлення надіслано — відповімо на вказану пошту.
-  form_mail_app: Відкриваємо вашу поштову програму з готовим листом — лишилось натиснути «Надіслати».
-  form_subject: Повідомлення з сайту збірки «Клезмерська музика в сучасному Києві»
+  form_send: Написати листа
+  form_hint: Лист відкриється у вашій поштовій програмі — лишиться натиснути «Надіслати».
+  form_opened: Лист готовий у вашій поштовій програмі. Якщо вона не відкрилась — скопіюйте адресу ліворуч і напишіть звідти, де вам зручно.
+  form_subject: Збірка «Клезмерська музика в сучасному Києві»
 
   # вихідні дані й підтримка
   colophon_kicker: Видання
@@ -150,20 +149,19 @@ en:
 
   contact_kicker: Contact
   contact_heading: Printed edition & questions
-  contact_text: Would you like a printed copy, or do you have a question about the scores? Write to us — we will reply by email.
-  contact_or_email: "Or write directly:"
+  contact_text: Would you like a printed copy, or do you have a question about the scores? Write an email — the reply will come to your inbox.
+  copy_address: Copy address
+  address_copied: Address copied
   form_name: Your name
-  form_email: Your email
   form_topic: Topic
   form_topic_print: Order a printed copy
   form_topic_question: A question about the collection
   form_topic_other: Other
   form_message: Message
-  form_send: Send
-  form_sending: Sending…
-  form_sent: Thank you! Your message has been sent — we will reply to the email you provided.
-  form_mail_app: Opening your mail app with the message ready — just press “Send”.
-  form_subject: Message from the “Klezmer Music in Contemporary Kyiv” website
+  form_send: Write an email
+  form_hint: The message will open in your mail app — just press “Send”.
+  form_opened: The message is ready in your mail app. If it did not open, copy the address on the left and write from wherever you prefer.
+  form_subject: “Klezmer Music in Contemporary Kyiv” collection
 
   colophon_kicker: Edition
   grant_kicker: Supported by
