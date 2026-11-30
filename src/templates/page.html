@@ -1,0 +1,62 @@
+{#
+  Каркас сторінки: <head>, порядок секцій, підключення скриптів.
+  Сама розмітка кожної секції — у sections/, спливні елементи — у widgets/.
+  Усі змінні готує tools/sitebuilder/pages.py (_build_context).
+#}
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }} {{ subtitle }}{% if author %} · {{ author }}{% endif %}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site_url }}{{ page_path }}">
+{% for code, path in page_paths.items() %}
+<link rel="alternate" hreflang="{{ code }}" href="{{ site_url }}{{ path }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ site_url }}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title }} {{ subtitle }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site_url }}{{ page_path }}">
+<meta property="og:image" content="{{ site_url }}{{ images.social }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ 'uk_UA' if language == 'uk' else 'en_US' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a1918">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/cormorant-{{ 'cyrillic-5' if language == 'uk' else 'latin-7' }}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="{{ images.hero_small }}" imagesrcset="{{ images.hero_srcset }}" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="/assets/fonts/cormorant.css">
+<link rel="stylesheet" href="/assets/fonts/montserrat.css">
+<link rel="stylesheet" href="/assets/style.css?v={{ build_stamp }}">
+</head>
+<body class="is-{{ language }}">
+<a class="skip" href="#about">{{ ui.skip_to_content }}</a>
+
+{% include "sections/header.html" %}
+
+<main>
+  {% include "sections/hero.html" %}
+  {% include "sections/about.html" %}
+  {% include "sections/pieces.html" %}
+  {% if score %}{% include "sections/score.html" %}{% endif %}
+  {% include "sections/download.html" %}
+  {% if email %}{% include "sections/contact.html" %}{% endif %}
+  {% if credits or grant_logo or grant_html %}{% include "sections/colophon.html" %}{% endif %}
+</main>
+
+{% include "sections/footer.html" %}
+
+{% include "widgets/mini_player.html" %}
+{% if score %}{% include "widgets/lightbox.html" %}{% endif %}
+
+{# Два елементи <audio>: плюс і мінус того самого твору. Грає один; перемикання — на тій самій секунді. #}
+<audio id="audio-plus" preload="none"></audio>
+<audio id="audio-minus" preload="none"></audio>
+
+<script type="application/json" id="page-data">{{ page_data_json|safe }}</script>
+<script type="module" src="/assets/js/main.js?v={{ build_stamp }}"></script>
+</body>
+</html>

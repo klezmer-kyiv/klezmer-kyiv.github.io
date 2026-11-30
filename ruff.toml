@@ -1,0 +1,6 @@
+# Форматування й перевірка Python-коду збирача (tools/): uvx ruff format tools && uvx ruff check tools
+line-length = 120
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]

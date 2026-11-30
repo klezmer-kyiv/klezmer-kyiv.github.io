@@ -1,0 +1,11 @@
+{# Підвал: назва, авторські права, перемикач мови. #}
+<footer class="ft">
+  <div class="wrap ft__in">
+    <p class="ft__title">{{ title }} <em>{{ subtitle }}</em></p>
+    <p class="ft__meta">
+      © 2026{% if author %} {{ author }}{% endif %}
+      {% if painting_credit %} · {{ ui.painting }}: {{ painting_credit }}{% endif %}
+    </p>
+    <a class="ft__lang" href="{{ other_page_path }}" hreflang="{{ other_language }}">{{ ui.language_switch }}</a>
+  </div>
+</footer>

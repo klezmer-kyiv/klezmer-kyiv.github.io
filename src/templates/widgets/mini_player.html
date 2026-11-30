@@ -1,0 +1,23 @@
+{#
+  Міні-програвач: з'являється внизу екрана, коли починає грати запис,
+  і лишається там, поки слухач гортає сторінку. Керує ним scripts/player.js.
+#}
+{% import "widgets/icons.html" as icon %}
+<div class="mp" id="mini-player" hidden>
+  <div class="mp__in">
+    <button type="button" class="play play--sm" data-play aria-label="{{ ui.play }}">
+      {{ icon.play("i-play") }}{{ icon.pause("i-pause") }}
+    </button>
+    <div class="mp__info">
+      <span class="mp__k">{{ ui.now_playing }}</span>
+      <b class="mp__t" data-title></b>
+    </div>
+    <div class="wave wave--mp" data-waveform role="slider" tabindex="0" aria-label="{{ ui.player }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas></canvas></div>
+    <span class="mp__time" data-time>0:00</span>
+    <div class="seg seg--sm" role="group" aria-label="{{ ui.plus }} / {{ ui.minus }}">
+      <button type="button" data-mode="plus" aria-pressed="true">{{ ui.plus }}</button>
+      <button type="button" data-mode="minus" aria-pressed="false">{{ ui.minus }}</button>
+    </div>
+    <button type="button" class="mp__x" data-close aria-label="{{ ui.close }}">{{ icon.close() }}</button>
+  </div>
+</div>

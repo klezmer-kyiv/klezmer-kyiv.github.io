@@ -1,0 +1,157 @@
+/* Перший екран: картина з обкладинки, назва, кнопки. */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--graphite);
+  --p: 0;
+}
+.hero__art {
+  position: absolute;
+  inset: 0 0 9% 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.hero__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  transform: scale(calc(1.04 + var(--p) * 0.1)) translateY(calc(var(--p) * 6%));
+  transform-origin: 50% 40%;
+  animation: hero-in 2.4s var(--ease) both;
+  will-change: transform;
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    filter: blur(8px) saturate(0.6);
+    scale: 1.06;
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    scale: 1;
+  }
+}
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(26, 25, 24, 0.55) 0%, rgba(26, 25, 24, 0) 22%),
+    linear-gradient(180deg, rgba(84, 84, 84, 0) 44%, rgba(84, 84, 84, 0.6) 70%, var(--graphite) 90%),
+    radial-gradient(120% 80% at 50% 30%, transparent 55%, rgba(20, 19, 18, 0.45) 100%);
+}
+.hero__in {
+  position: relative;
+  z-index: 3;
+  padding-bottom: clamp(56px, 9vh, 110px);
+  padding-top: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  transform: translateY(calc(var(--p) * -60px));
+  opacity: calc(1 - var(--p) * 1.4);
+}
+.is-en .hero__in {
+  align-items: flex-start;
+  text-align: left;
+}
+.hero__eye {
+  margin-bottom: 26px;
+  color: var(--ink);
+  text-shadow:
+    0 1px 12px rgba(20, 19, 18, 0.8),
+    0 0 2px rgba(20, 19, 18, 0.6);
+}
+.hero__title {
+  text-shadow: 0 2px 40px rgba(20, 19, 18, 0.35);
+  font: 300 clamp(58px, 12.4vw, 196px) / 0.84 var(--f-d);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+}
+.hero__title .ln {
+  display: block;
+  overflow: hidden;
+  padding: 0.02em 0.04em 0.06em;
+  margin: -0.02em -0.04em -0.06em;
+}
+.hero__title .ln__in {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: ln-up 1.3s var(--ease) forwards;
+  animation-delay: calc(0.35s + var(--d) * 0.14s);
+}
+@keyframes ln-up {
+  to {
+    transform: none;
+  }
+}
+.hero__sub {
+  font: 400 clamp(24px, 3.2vw, 46px) / 1.1 var(--f-t);
+  font-weight: 400;
+  color: var(--acc-2);
+  margin: 14px 0 0;
+  letter-spacing: -0.01em;
+}
+.hero__ens {
+  font: 400 clamp(15px, 1.4vw, 20px) / 1.35 var(--f-t);
+  color: var(--ink);
+  margin: 10px 0 0;
+  max-width: 34ch;
+  text-wrap: balance;
+}
+.hero__eye span {
+  white-space: nowrap;
+}
+.hero__alt {
+  position: absolute;
+  z-index: 3;
+  left: var(--gut);
+  bottom: clamp(56px, 9vh, 110px);
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  max-width: 30ch;
+  opacity: calc(0.92 - var(--p) * 1.4);
+}
+.is-en .hero__alt {
+  left: auto;
+  right: var(--gut);
+  text-align: right;
+  justify-items: end;
+}
+.hero__alt b {
+  font: 300 clamp(26px, 2.4vw, 40px) / 0.9 var(--f-d);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.hero__alt em {
+  font: 400 clamp(14px, 1.15vw, 18px) / 1.2 var(--f-t);
+  font-style: normal;
+  color: var(--acc-2);
+}
+.hero__alt span {
+  font: 400 12px/1.4 var(--f-t);
+  color: var(--ink-2);
+}
+.hero__cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 38px;
+  justify-content: inherit;
+}
+.is-uk .hero__cta {
+  justify-content: flex-end;
+}

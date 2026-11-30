@@ -1,0 +1,230 @@
+/* «Твори»: список творів, хвиля запису, перемикач плюс/мінус, кнопка відтворення. */
+
+.pieces {
+  position: relative;
+  padding: var(--sec) 0;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  overflow: hidden;
+}
+.pieces::before {
+  content: "";
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  right: -30vmax;
+  top: -20vmax;
+  background: radial-gradient(closest-side, rgba(219, 113, 52, 0.12), transparent);
+  pointer-events: none;
+}
+.plist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+  z-index: 3;
+}
+.pc {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  gap: 8px 28px;
+  align-items: center;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  transition: background 0.4s;
+}
+.pc::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--gut));
+  background: linear-gradient(90deg, rgba(219, 113, 52, 0.08), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.pc:hover::before,
+.pc.is-current::before {
+  opacity: 1;
+}
+.pc__num {
+  font: italic 300 52px/1 var(--f-d);
+  color: var(--ink-3);
+  transition: color 0.4s;
+}
+.pc.is-current .pc__num,
+.pc:hover .pc__num {
+  color: var(--acc);
+}
+.pc__title {
+  font: 400 clamp(28px, 3vw, 42px) / 1.05 var(--f-d);
+  margin: 0;
+}
+.pc__meta {
+  display: flex;
+  gap: 14px;
+  margin: 8px 0 0;
+  font: 500 12px/1 var(--f-t);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  flex-wrap: wrap;
+}
+.pc__meta span + span::before {
+  content: "·";
+  margin-right: 14px;
+  color: var(--ink-3);
+}
+/* Ім'я аранжувальника — звичайним регістром: великими літерами імена читаються гірше. */
+.pc__meta .pc__arranger {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.pc__ctrl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pc .wave {
+  margin-top: 14px;
+}
+
+.wave {
+  position: relative;
+  height: 38px;
+  cursor: pointer;
+  touch-action: none;
+}
+.wave canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.wave--mp {
+  height: 30px;
+  flex: 1;
+  min-width: 80px;
+}
+
+.seg {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(244, 239, 230, 0.06);
+  border: 1px solid var(--line);
+}
+.seg button {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font: 600 12px/1 var(--f-t);
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.seg button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.seg--sm button {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 11px;
+}
+
+.play {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: var(--acc-ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition:
+    transform 0.3s var(--ease),
+    background 0.3s;
+}
+.play:hover {
+  transform: scale(1.06);
+  background: var(--acc-2);
+}
+.play svg {
+  width: 22px;
+  height: 22px;
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.2s,
+    transform 0.3s var(--ease);
+}
+.play .i-pause,
+.is-playing > .play .i-play,
+.play.is-playing .i-play {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.is-playing > .play .i-pause,
+.play.is-playing .i-pause {
+  opacity: 1;
+  transform: none;
+}
+.play.is-playing::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid var(--acc);
+  animation: ring 1.8s var(--ease) infinite;
+}
+@keyframes ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+.play--sm {
+  width: 44px;
+  height: 44px;
+}
+.play--sm svg {
+  width: 18px;
+  height: 18px;
+}
+.notes {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font: 600 12px/1 var(--f-t);
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+.notes svg {
+  width: 18px;
+  height: 18px;
+}
+.notes:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}

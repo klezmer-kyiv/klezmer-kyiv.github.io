@@ -1,0 +1,40 @@
+{# «Про збірку»: ліворуч обкладинка й цифри, праворуч анотація та стаття упорядниці. #}
+<section class="about paper" id="about">
+  <div class="wrap about__grid">
+
+    <aside class="about__side">
+      <h2 class="kicker" data-reveal>{{ ui.about_kicker }}</h2>
+      <figure class="about__cover" data-reveal>
+        <img src="{{ images.cover }}" width="{{ images.cover_width }}" height="{{ images.cover_height }}" loading="lazy" decoding="async" alt="{{ title }} {{ subtitle }}">
+        {% if painting_credit %}<figcaption>{{ ui.painting }}: {{ painting_credit }}</figcaption>{% endif %}
+      </figure>
+      <dl class="facts" data-reveal>
+        {% for fact in facts %}
+        <div><dt>{{ fact.value }}</dt><dd>{{ fact.label }}</dd></div>
+        {% endfor %}
+      </dl>
+    </aside>
+
+    <div class="about__text">
+      {% if annotation_html %}
+      <div class="annotation" data-reveal>
+        <p class="annotation__label">{{ ui.annotation_label }}</p>
+        {{ annotation_html|safe }}
+      </div>
+      {% endif %}
+
+      {# Довгу статтю скрипт article.js згортає після кількох абзаців. #}
+      <article class="prose" data-article>
+        <h3 class="prose__label">{{ ui.intro_label }}</h3>
+        {{ intro_html|safe }}
+        {% if author %}
+        <p class="sign">
+          <span class="sign__name">{{ author }}</span>
+          <span class="sign__role">{{ author_role }}</span>
+        </p>
+        {% endif %}
+      </article>
+    </div>
+
+  </div>
+</section>

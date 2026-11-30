@@ -1,0 +1,217 @@
+/* Вузькі екрани та зменшений рух. Тримаємо в одному файлі, щоб бачити всю адаптацію разом. */
+
+@media (max-width: 1100px) {
+  .hd__nav {
+    display: none;
+  }
+  .hero__alt {
+    display: none;
+  }
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about__side {
+    position: static;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 28px 32px;
+    align-items: end;
+  }
+  .about__side .kicker {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .facts {
+    margin: 0;
+  }
+  .sv__arrow--prev {
+    left: 8px;
+  }
+  .sv__arrow--next {
+    right: 8px;
+  }
+  .contact__grid,
+  .colophon__grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+  .hd__in {
+    height: 60px;
+  }
+  .hero__art {
+    inset: 0 0 26% 0;
+  }
+  .hero__eye {
+    flex-direction: column;
+    align-items: inherit;
+    gap: 6px;
+  }
+  .hero__eye .dot {
+    display: none;
+  }
+  .hero__art img {
+    object-position: 42% 20%;
+  }
+  .hero__shade {
+    background:
+      linear-gradient(180deg, rgba(26, 25, 24, 0.5) 0%, rgba(26, 25, 24, 0) 18%),
+      linear-gradient(180deg, rgba(84, 84, 84, 0) 30%, rgba(84, 84, 84, 0.7) 56%, var(--graphite) 72%);
+  }
+  .hero__in {
+    padding-bottom: 64px;
+  }
+  /* 12.4vw: найдовше слово назви («КЛЕЗМЕРСЬКА») уміщається в поля й на екрані 360 px. */
+  .hero__title {
+    font-size: clamp(40px, 12.4vw, 84px);
+  }
+  .hero__cta {
+    width: 100%;
+  }
+  .hero__cta .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0 18px;
+  }
+  .about__side {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 20px;
+  }
+  /* Три числа — стовпчиком праворуч від обкладинки: у ряд вони на телефоні не вміщаються. */
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-top: 16px;
+  }
+  .facts div {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .facts dt {
+    font-size: 36px;
+    min-width: 1.6em;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .annotation {
+    padding-left: 16px;
+  }
+  .pc {
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding: 22px 0;
+  }
+  .pc__num {
+    font-size: 32px;
+    align-self: start;
+    padding-top: 4px;
+  }
+  .pc__ctrl {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+  }
+  .pc__ctrl .notes {
+    margin-left: auto;
+  }
+  .pc .play {
+    order: -1;
+    width: 50px;
+    height: 50px;
+  }
+  .sv__pg {
+    flex-basis: 86%;
+  }
+  .sv__arrow {
+    display: none;
+  }
+  .dl__grid {
+    grid-template-columns: 1fr;
+  }
+  .card--main {
+    grid-column: auto;
+  }
+  .mp__k {
+    display: none;
+  }
+  .mp__info {
+    flex: 1 1 40%;
+  }
+  .card {
+    min-height: 170px;
+    padding: 24px;
+  }
+  .dl__audio li {
+    grid-template-columns: 36px 1fr;
+  }
+  .dl__btns {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  .form {
+    grid-template-columns: 1fr;
+  }
+  .form__foot .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  /* Аранжувальник — окремим рядком; тривалість і сторінки — під ним, без крапки-роздільника на початку. */
+  .pc__meta {
+    row-gap: 8px;
+  }
+  .pc__meta .pc__arranger {
+    flex-basis: 100%;
+  }
+  .pc__meta .pc__arranger + span::before {
+    content: none;
+  }
+  .mp {
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    width: calc(100% - 16px);
+  }
+  .mp__in {
+    border-radius: 22px;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 10px 12px;
+  }
+  .mp__info {
+    width: auto;
+    flex: 1;
+  }
+  .wave--mp {
+    order: 5;
+    flex-basis: 100%;
+    height: 26px;
+  }
+  .mp__time {
+    order: 6;
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero__art img,
+  .hero__in {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

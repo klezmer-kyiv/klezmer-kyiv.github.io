@@ -1,0 +1,53 @@
+{# «Завантажити»: повна збірка, окремі партії, записи плюс/мінус до кожного твору. #}
+{% import "widgets/icons.html" as icon %}
+<section class="dl" id="download">
+  <div class="wrap">
+
+    <header class="sec-hd">
+      <p class="kicker" data-reveal>{{ ui.download_kicker }}</p>
+      <h2 class="h2" data-reveal>{{ ui.download_heading }}</h2>
+    </header>
+
+    <div class="dl__grid">
+      {% if score %}
+      <a class="card card--main" href="{{ score.url }}" download data-reveal>
+        <span class="card__k">{{ ui.full_collection_kind }}</span>
+        <span class="card__t">{{ ui.full_collection }}</span>
+        <span class="card__m">{{ score.page_count }} {{ ui.pages_short }} · {{ score.size_bytes|megabytes(language) }} {{ ui.megabytes }}</span>
+        <span class="card__ic">{{ icon.download() }}</span>
+      </a>
+      {% endif %}
+      {% for part in parts %}
+      <a class="card" href="{{ part.url }}" download data-reveal>
+        <span class="card__k">{{ ui.part_kind }}</span>
+        <span class="card__t">{{ part.name }}</span>
+        <span class="card__m">{{ part.page_count }} {{ ui.pages_short }} · {{ part.size_bytes|megabytes(language) }} {{ ui.megabytes }}</span>
+        <span class="card__ic">{{ icon.download() }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% if parts %}<p class="dl__note" data-reveal>{{ ui.piano_note }}</p>{% endif %}
+
+    {% set pieces_with_audio = pieces|selectattr('peaks')|list %}
+    {% if pieces_with_audio %}
+    <h3 class="dl__sub" data-reveal>{{ ui.audio_heading }}</h3>
+    <ul class="dl__audio">
+      {% for piece in pieces_with_audio %}
+      <li data-reveal>
+        <span class="dl__num">{{ '%02d' % piece.number }}</span>
+        <span class="dl__name">{{ piece.title }}</span>
+        <span class="dl__btns">
+          {% if piece.plus %}
+          <a href="{{ piece.plus.url }}" download>{{ icon.download() }}{{ ui.plus }} <small>{{ piece.plus.size_bytes|megabytes(language) }} {{ ui.megabytes }}</small></a>
+          {% endif %}
+          {% if piece.minus %}
+          <a href="{{ piece.minus.url }}" download>{{ icon.download() }}{{ ui.minus }} <small>{{ piece.minus.size_bytes|megabytes(language) }} {{ ui.megabytes }}</small></a>
+          {% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+  </div>
+</section>

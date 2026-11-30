@@ -1,0 +1,25 @@
+{# Вихідні дані видання (хто над ним працював) і блок підтримки грантодавця. #}
+<section class="colophon paper">
+  <div class="wrap colophon__grid">
+
+    {% if credits %}
+    <div class="credits" data-reveal>
+      <h2 class="kicker">{{ ui.colophon_kicker }}</h2>
+      <dl class="credits__list">
+        {% for credit in credits %}
+        <div><dt>{{ credit.role }}</dt><dd>{{ credit.name }}</dd></div>
+        {% endfor %}
+      </dl>
+    </div>
+    {% endif %}
+
+    {% if grant_logo or grant_html %}
+    <div class="grant" data-reveal>
+      <h2 class="kicker">{{ ui.grant_kicker }}</h2>
+      {% if grant_logo %}<img class="grant__logo" src="{{ grant_logo }}" alt="UNESCO · Kultura Medialna · Funded by the European Union" loading="lazy">{% endif %}
+      {% if grant_html %}<div class="grant__text">{{ grant_html|safe }}</div>{% endif %}
+    </div>
+    {% endif %}
+
+  </div>
+</section>

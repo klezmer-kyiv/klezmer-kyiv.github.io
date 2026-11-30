@@ -1,0 +1,76 @@
+/* Збільшена сторінка нот на весь екран. */
+
+.lb {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #141312;
+  color: var(--ink);
+}
+.lb::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+.lb[open] {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  animation: lb-in 0.4s var(--ease);
+}
+@keyframes lb-in {
+  from {
+    opacity: 0;
+  }
+}
+.lb__scroll {
+  overflow: auto;
+  display: grid;
+  place-items: start center;
+  padding: 24px 16px 0;
+  overscroll-behavior: contain;
+}
+.lb__scroll img {
+  width: min(100%, 980px);
+  height: auto;
+  background: #fff;
+  border-radius: 4px;
+  cursor: zoom-in;
+  transition: width 0.35s var(--ease);
+}
+.lb.is-zoom .lb__scroll img {
+  width: min(2000px, 220%);
+  max-width: none;
+  cursor: zoom-out;
+}
+.lb__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+}
+.lb__btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+.lb__btn svg {
+  width: 20px;
+  height: 20px;
+}
+.lb__btn:hover {
+  border-color: var(--ink-2);
+}
+.lb__n {
+  font: italic 400 20px/1 var(--f-d);
+  min-width: 90px;
+  text-align: center;
+}
+.lb__close {
+  margin-left: 16px;
+}

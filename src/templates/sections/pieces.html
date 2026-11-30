@@ -1,0 +1,55 @@
+{#
+  «Твори»: зміст збірки. У кожному рядку — назва, аранжувальник, хвиля запису,
+  перемикач плюс/мінус, кнопка відтворення й перехід до нот.
+  Поведінку додає scripts/player.js (атрибути data-piece, data-mode, data-play, data-waveform)
+  і scripts/score-viewer.js (data-goto-page).
+#}
+{% import "widgets/icons.html" as icon %}
+<section class="pieces" id="pieces">
+  <div class="grain grain--soft" aria-hidden="true"></div>
+  <div class="wrap">
+
+    <header class="sec-hd">
+      <p class="kicker" data-reveal>{{ ui.pieces_kicker }}</p>
+      <h2 class="h2" data-reveal>{{ ui.pieces_heading }}</h2>
+      <p class="sec-hd__note" data-reveal>{{ ui.pieces_note }}</p>
+    </header>
+
+    <ol class="plist">
+      {% for piece in pieces %}
+      {% set has_audio = piece.plus or piece.minus %}
+      <li class="pc" data-piece="{{ loop.index0 }}" data-reveal>
+        <span class="pc__num" aria-hidden="true">{{ '%02d' % piece.number }}</span>
+
+        <div class="pc__main">
+          <h3 class="pc__title">{{ piece.title }}</h3>
+          <p class="pc__meta">
+            {% if piece.arranger %}<span class="pc__arranger">{{ ui.arranged_by }} {{ piece.arranger }}</span>{% endif %}
+            {% if piece.duration_text %}<span>{{ piece.duration_text }}</span>{% endif %}
+            {% if piece.page_count %}<span>{{ piece.page_count }} {{ ui.pages_short }}</span>{% endif %}
+          </p>
+          {% if piece.peaks %}
+          <div class="wave" data-waveform role="slider" tabindex="0" aria-label="{{ piece.title }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas></canvas></div>
+          {% endif %}
+        </div>
+
+        <div class="pc__ctrl">
+          {% if has_audio %}
+          <div class="seg" role="group" aria-label="{{ ui.plus }} / {{ ui.minus }}">
+            <button type="button" data-mode="plus" aria-pressed="true"{% if not piece.plus %} disabled{% endif %}>{{ ui.plus }}</button>
+            <button type="button" data-mode="minus" aria-pressed="false"{% if not piece.minus %} disabled{% endif %}>{{ ui.minus }}</button>
+          </div>
+          <button type="button" class="play" data-play aria-label="{{ ui.play }}: {{ piece.title }}">
+            {{ icon.play("i-play") }}{{ icon.pause("i-pause") }}
+          </button>
+          {% endif %}
+          {% if piece.start_page and score %}
+          <button type="button" class="notes" data-goto-page="{{ piece.start_page }}">{{ icon.book() }}{{ ui.notes_button }}</button>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+
+  </div>
+</section>

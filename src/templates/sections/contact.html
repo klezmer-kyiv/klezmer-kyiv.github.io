@@ -1,0 +1,56 @@
+{#
+  «Зв'язок»: форма, з якої повідомлення приходить на пошту упорядниці (поле email у content/site.yml).
+
+  Пересилає сервіс FormSubmit — власного сервера сайт не має:
+    • без JavaScript форма надсилається звичайним POST на адресу з action;
+    • зі скриптом (scripts/contact-form.js) — у фоні на адресу з data-ajax-endpoint, без переходу зі сторінки.
+  Приховані поля з підкресленням — службові налаштування FormSubmit:
+    _subject — тема листа, _template — вигляд листа, _captcha — без капчі,
+    _honey — пастка для ботів: людина цього поля не бачить і лишає порожнім.
+#}
+{% import "widgets/icons.html" as icon %}
+<section class="contact" id="contact">
+  <div class="wrap contact__grid">
+
+    <div class="contact__lead" data-reveal>
+      <p class="kicker">{{ ui.contact_kicker }}</p>
+      <h2 class="h2 h2--sm">{{ ui.contact_heading }}</h2>
+      <p class="contact__text">{{ ui.contact_text }}</p>
+      <p class="contact__direct">{{ ui.contact_or_email }} <a href="mailto:{{ email }}">{{ email }}</a></p>
+    </div>
+
+    <form class="form" action="{{ contact_form_action }}" method="post" data-contact-form data-ajax-endpoint="{{ contact_form_ajax }}" data-reveal>
+      <input type="hidden" name="_subject" value="{{ ui.form_subject }}">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input class="form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <label class="form__field">
+        <span>{{ ui.form_name }}</span>
+        <input type="text" name="name" autocomplete="name" required maxlength="100">
+      </label>
+      <label class="form__field">
+        <span>{{ ui.form_email }}</span>
+        <input type="email" name="email" autocomplete="email" required maxlength="150">
+      </label>
+      <label class="form__field form__field--wide">
+        <span>{{ ui.form_topic }}</span>
+        <select name="topic">
+          <option>{{ ui.form_topic_print }}</option>
+          <option>{{ ui.form_topic_question }}</option>
+          <option>{{ ui.form_topic_other }}</option>
+        </select>
+      </label>
+      <label class="form__field form__field--wide">
+        <span>{{ ui.form_message }}</span>
+        <textarea name="message" rows="5" required maxlength="3000"></textarea>
+      </label>
+
+      <div class="form__foot">
+        <button class="btn btn--ink" type="submit">{{ ui.form_send }}{{ icon.send() }}</button>
+        <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+  </div>
+</section>

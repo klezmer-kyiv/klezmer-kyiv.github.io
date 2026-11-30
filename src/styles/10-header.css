@@ -1,0 +1,108 @@
+/* Шапка: позначка, меню, перемикач мови. */
+
+.hd {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  transition:
+    background 0.4s,
+    border-color 0.4s,
+    transform 0.4s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+.hd__in {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 68px;
+}
+.hd.is-scrolled {
+  background: rgba(26, 25, 24, 0.82);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-color: var(--line-2);
+}
+.hd.is-hidden {
+  transform: translateY(-100%);
+}
+.hd__mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  margin-right: auto;
+}
+.hd__glyph {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--acc);
+  color: var(--acc-ink);
+}
+.hd__glyph svg {
+  width: 18px;
+  height: 18px;
+}
+.hd__name {
+  font: 400 22px/1 var(--f-d);
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.4s,
+    transform 0.4s var(--ease);
+}
+.hd.is-scrolled .hd__name {
+  opacity: 1;
+  transform: none;
+}
+.hd__nav {
+  display: flex;
+  gap: 30px;
+}
+.hd__nav a {
+  font: 500 13px/1 var(--f-t);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--ink-2);
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.3s;
+}
+.hd__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.hd__nav a:hover,
+.hd__nav a.is-on {
+  color: var(--ink);
+}
+.hd__nav a:hover::after,
+.hd__nav a.is-on::after {
+  transform: none;
+}
+.hd__lang {
+  font: 600 12px/1 var(--f-t);
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 15px 16px;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.hd__lang:hover {
+  border-color: var(--acc);
+  background: rgba(219, 113, 52, 0.12);
+}

@@ -1,0 +1,169 @@
+# Підписи інтерфейсу двома мовами: кнопки, заголовки розділів, повідомлення форми.
+# Тексти про саму збірку (назва, стаття, твори) — не тут, а в content/ (їх править упорядниця).
+# Ключі в обох мовах мають збігатися: шаблон звертається до них як ui.<ключ>.
+
+uk:
+  language_switch: EN
+  skip_to_content: До змісту
+  menu: Меню
+  description: "Нотна збірка «{title} {subtitle}» {ensemble}. Упорядник — {author}. Слухати, гортати ноти й завантажувати — безкоштовно."
+
+  # меню
+  nav_about: Про збірку
+  nav_pieces: Твори
+  nav_score: Ноти
+  nav_download: Завантажити
+  nav_contact: Зв'язок
+
+  # перший екран
+  eyebrow: Нотна збірка
+  listen: Слухати
+  browse_score: Гортати ноти
+
+  # про збірку
+  about_kicker: Про збірку
+  annotation_label: Анотація
+  intro_label: Від упорядника
+  painting: Картина на обкладинці
+  fact_pieces: [твір, твори, творів]
+  fact_pages: [сторінка, сторінки, сторінок]
+  fact_instruments: інструменти
+  read_more: Читати повністю
+  read_less: Згорнути
+
+  # твори і програвач
+  pieces_kicker: Твори
+  pieces_heading: Зміст збірки
+  pieces_note: Плюс — повне звучання ансамблю, мінус — супровід для гри разом.
+  arranged_by: аранж.
+  plus: Плюс
+  minus: Мінус
+  play: Слухати
+  pause: Пауза
+  notes_button: Ноти
+  pages_short: стор.
+  player: Програвач
+  now_playing: Зараз звучить
+
+  # ноти
+  score_kicker: Ноти
+  score_heading: Гортайте збірку
+  score_chips_label: Твори в нотах
+  parts_chip: Партії
+  previous: Попередня
+  next: Наступна
+  page: Сторінка
+  of: з
+  zoom: Збільшити
+  close: Закрити
+
+  # завантаження
+  download_kicker: Завантажити
+  download_heading: Матеріали у вільному доступі
+  full_collection: Повна збірка
+  full_collection_kind: Партитура та партії, PDF
+  part_kind: Партія, PDF
+  piano_note: Партії фортепіано окремо немає — піаніст грає з партитури.
+  audio_heading: Мінусовки й записи
+  megabytes: МБ
+
+  # зв'язок
+  contact_kicker: Зв'язок
+  contact_heading: Друкована збірка та запитання
+  contact_text: Хочете отримати збірку на папері або маєте запитання щодо нот? Напишіть — відповімо на вашу пошту.
+  contact_or_email: "Або напишіть напряму:"
+  form_name: Ваше ім'я
+  form_email: Ваша пошта
+  form_topic: Тема
+  form_topic_print: Замовити друковану збірку
+  form_topic_question: Запитання про збірку
+  form_topic_other: Інше
+  form_message: Повідомлення
+  form_send: Надіслати
+  form_sending: Надсилаємо…
+  form_sent: Дякуємо! Повідомлення надіслано — відповімо на вказану пошту.
+  form_failed: "Не вдалося надіслати. Напишіть, будь ласка, напряму на пошту."
+  form_subject: Повідомлення з сайту збірки «Клезмерська музика в сучасному Києві»
+
+  # вихідні дані й підтримка
+  colophon_kicker: Видання
+  grant_kicker: Підтримка
+
+en:
+  language_switch: UA
+  skip_to_content: Skip to content
+  menu: Menu
+  description: "Sheet music collection “{title} {subtitle}” {ensemble}. Compiled by {author}. Listen, browse the score and download for free."
+
+  nav_about: About
+  nav_pieces: Pieces
+  nav_score: Score
+  nav_download: Download
+  nav_contact: Contact
+
+  eyebrow: Sheet music collection
+  listen: Listen
+  browse_score: Browse the score
+
+  about_kicker: About the collection
+  annotation_label: Annotation
+  intro_label: From the compiler
+  painting: Cover painting
+  fact_pieces: [piece, pieces, pieces]
+  fact_pages: [page, pages, pages]
+  fact_instruments: instruments
+  read_more: Read in full
+  read_less: Show less
+
+  pieces_kicker: Pieces
+  pieces_heading: Contents
+  pieces_note: Full mix — the whole ensemble; backing track — accompaniment to play along with.
+  arranged_by: arr.
+  plus: Full mix
+  minus: Backing
+  play: Play
+  pause: Pause
+  notes_button: Score
+  pages_short: pp.
+  player: Player
+  now_playing: Now playing
+
+  score_kicker: Score
+  score_heading: Browse the collection
+  score_chips_label: Pieces in the score
+  parts_chip: Parts
+  previous: Previous
+  next: Next
+  page: Page
+  of: of
+  zoom: Zoom
+  close: Close
+
+  download_kicker: Download
+  download_heading: Free to download
+  full_collection: Full collection
+  full_collection_kind: Score and parts, PDF
+  part_kind: Part, PDF
+  piano_note: There is no separate piano part — the pianist plays from the full score.
+  audio_heading: Backing tracks & recordings
+  megabytes: MB
+
+  contact_kicker: Contact
+  contact_heading: Printed edition & questions
+  contact_text: Would you like a printed copy, or do you have a question about the scores? Write to us — we will reply by email.
+  contact_or_email: "Or write directly:"
+  form_name: Your name
+  form_email: Your email
+  form_topic: Topic
+  form_topic_print: Order a printed copy
+  form_topic_question: A question about the collection
+  form_topic_other: Other
+  form_message: Message
+  form_send: Send
+  form_sending: Sending…
+  form_sent: Thank you! Your message has been sent — we will reply to the email you provided.
+  form_failed: "The message could not be sent. Please write directly by email."
+  form_subject: Message from the “Klezmer Music in Contemporary Kyiv” website
+
+  colophon_kicker: Edition
+  grant_kicker: Supported by

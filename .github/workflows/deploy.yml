@@ -12,6 +12,7 @@ permissions:
   pages: write
   id-token: write
 
+# Якщо під час збірки прийшла нова зміна, стару збірку скасовуємо — публікується лише остання.
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -30,11 +31,14 @@ jobs:
           cache: pip
       - name: Залежності
         run: pip install -r requirements.txt
+      # Крок повертає справжню адресу сайту з налаштувань Pages. Коли до сайту підключать
+      # власний домен, тут з'явиться він, і посилання в сторінках оновляться без правок коду.
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Збірка
         env:
-          SITE_URL: https://klezmer-kyiv.github.io
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: python tools/build.py
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site

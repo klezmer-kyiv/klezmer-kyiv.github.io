@@ -1,10 +1,17 @@
-# Адмінка сайту (Pages CMS, app.pagescms.org). Після «Save» сайт оновлюється сам за 1–2 хвилини.
+# Адмінка сайту (Pages CMS, https://app.pagescms.org).
+# Описує, які поля бачить упорядниця й у які файли вони зберігаються.
+# Після «Save» GitHub сам перезбирає сайт за 1–2 хвилини.
+#
+# Обмеження сервісу: файл понад 3 МБ адмінка не завантажує і про це не повідомляє.
+# Більші файли (повна збірка, записи) додаються через git — див. README.
+
 media:
   input: media
   output: /media
   rename: false
 
 content:
+  # ---------- твори й файли → content/collection.yml ----------
   - name: collection
     label: Збірка, твори й файли
     type: file
@@ -13,7 +20,7 @@ content:
       - name: score_pdf
         label: Повна збірка (PDF)
         type: file
-        description: Партитура цілком. Сайт сам знайде, з якої сторінки починається кожен твір. Адмінка приймає файли до 3 МБ — більші надсилайте Руді.
+        description: Партитура з партіями одним файлом. Сайт сам знаходить, з якої сторінки починається кожен твір. Файл понад 3 МБ надішліть Руді.
         options:
           extensions: [pdf]
       - name: parts
@@ -50,16 +57,21 @@ content:
           - name: title_en
             label: Назва (англ.)
             type: string
+            description: Як надруковано в нотах — за цією назвою сайт шукає твір у збірці.
+          - name: arranger
+            label: Аранжувальник
+            type: string
+            description: Як у змісті збірки, наприклад «Artem Burbyha & Anzhelika Shtemanetian».
           - name: plus
             label: Запис «плюс» (mp3)
             type: file
-            description: Повне звучання ансамблю. Файли до 3 МБ; більші — надсилайте Руді.
+            description: Повне звучання ансамблю. Файл понад 3 МБ надішліть Руді.
             options:
               extensions: [mp3, m4a]
           - name: minus
             label: Мінусовка (mp3)
             type: file
-            description: Супровід для гри разом. Файли до 3 МБ; більші — надсилайте Руді.
+            description: Супровід для гри разом. Файл понад 3 МБ надішліть Руді.
             options:
               extensions: [mp3, m4a]
           - name: start_page
@@ -69,6 +81,7 @@ content:
             options:
               min: 0
 
+  # ---------- тексти → content/site.yml ----------
   - name: site
     label: Тексти сайту
     type: file
@@ -83,19 +96,6 @@ content:
       - name: ensemble_uk
         label: Склад ансамблю (укр.)
         type: string
-      - name: intro_uk
-        label: Вступна стаття (укр.)
-        type: rich-text
-        description: Абзаци розділяйте порожнім рядком. Заголовки не потрібні.
-        options:
-          format: markdown
-          media: false
-      - name: author_uk
-        label: Ім'я (укр.)
-        type: string
-      - name: author_role_uk
-        label: Підпис під ім'ям (укр.)
-        type: string
       - name: title_en
         label: Назва (англ.)
         type: string
@@ -105,13 +105,39 @@ content:
       - name: ensemble_en
         label: Склад ансамблю (англ.)
         type: string
-      - name: intro_en
-        label: Вступна стаття (англ.)
+      - name: annotation_uk
+        label: Анотація (укр.)
         type: rich-text
-        description: Поки порожньо — на англійській сторінці показується український текст.
+        description: Коротко про збірку — показується над вступною статтею.
         options:
           format: markdown
           media: false
+      - name: annotation_en
+        label: Анотація (англ.)
+        type: rich-text
+        options:
+          format: markdown
+          media: false
+      - name: intro_uk
+        label: Вступна стаття (укр.)
+        type: rich-text
+        description: Абзаци розділяйте порожнім рядком. Заголовки не потрібні.
+        options:
+          format: markdown
+          media: false
+      - name: intro_en
+        label: Вступна стаття (англ.)
+        type: rich-text
+        description: Якщо лишити порожнім, на англійській сторінці буде український текст.
+        options:
+          format: markdown
+          media: false
+      - name: author_uk
+        label: Ім'я (укр.)
+        type: string
+      - name: author_role_uk
+        label: Підпис під ім'ям (укр.)
+        type: string
       - name: author_en
         label: Ім'я (англ.)
         type: string
@@ -119,9 +145,9 @@ content:
         label: Підпис під ім'ям (англ.)
         type: string
       - name: email
-        label: Пошта для замовлення друкованої збірки
+        label: Пошта для повідомлень із сайту
         type: string
-        description: Порожньо — блок «Друкована збірка» не показується.
+        description: На цю адресу приходять повідомлення з форми «Зв'язок». Нову адресу треба один раз підтвердити — прийде лист від FormSubmit із кнопкою «Activate». Порожньо — форма не показується.
       - name: cover
         label: Обкладинка
         type: image
@@ -132,8 +158,15 @@ content:
       - name: painting_credit_en
         label: Автор і назва картини (англ.)
         type: string
+      - name: credits_uk
+        label: Над виданням працювали (укр.)
+        type: text
+        description: "Кожен рядок — «Роль: Ім'я», наприклад «Дизайн обкладинки: Вікторія Лазарєва»."
+      - name: credits_en
+        label: Над виданням працювали (англ.)
+        type: text
       - name: grant_logo
-        label: Логотип грантодавця
+        label: Логотипи грантодавця (одним зображенням)
         type: image
       - name: grant_text_uk
         label: Текст про підтримку (укр.)

@@ -1,0 +1,35 @@
+{# Перший екран: картина з обкладинки, графітова смуга, назва збірки. #}
+{% import "widgets/icons.html" as icon %}
+<section class="hero" id="top">
+  <div class="hero__art" aria-hidden="true">
+    <img src="{{ images.hero_small }}" srcset="{{ images.hero_srcset }}" sizes="100vw" alt="" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="wrap hero__in">
+    <p class="eyebrow hero__eye" data-reveal>
+      <span>{{ ui.eyebrow }}</span>
+      {% if author %}<span class="dot" aria-hidden="true"></span><span>{{ author }}</span>{% endif %}
+    </p>
+    {# Кожне слово назви — окремий рядок, що «виїжджає» знизу (затримка --d задає черговість). #}
+    <h1 class="hero__title">
+      {% for word in title.split() %}
+      <span class="ln"><span class="ln__in" style="--d:{{ loop.index0 }}">{{ word }}</span></span>
+      {% endfor %}
+    </h1>
+    <p class="hero__sub" data-reveal style="--d:2">{{ subtitle }}</p>
+    <p class="hero__ens" data-reveal style="--d:3">{{ ensemble }}</p>
+    <div class="hero__cta" data-reveal style="--d:4">
+      <a class="btn btn--acc" href="#pieces" data-listen>{{ icon.play() }}{{ ui.listen }}</a>
+      {% if score %}<a class="btn btn--line" href="#score">{{ ui.browse_score }}</a>{% endif %}
+    </div>
+  </div>
+
+  {# Назва другою мовою — як на обкладинці, де надруковано обидві. #}
+  {% if other_title %}
+  <p class="hero__alt" lang="{{ other_language }}" aria-hidden="true">
+    <b>{{ other_title }}</b><em>{{ other_subtitle }}</em><span>{{ other_ensemble }}</span>
+  </p>
+  {% endif %}
+</section>

@@ -1,0 +1,56 @@
+{#
+  «Ноти»: стрічка сторінок збірки. Над нею мітки творів (і партій), під нею — лічильник і повзунок.
+  Поведінку додає scripts/score-viewer.js, лупу — scripts/lightbox.js.
+  data-from / data-to на мітці — діапазон сторінок, у межах якого мітка підсвічується.
+#}
+{% import "widgets/icons.html" as icon %}
+<section class="score paper" id="score">
+  <div class="wrap">
+
+    <header class="sec-hd sec-hd--row">
+      <div>
+        <p class="kicker" data-reveal>{{ ui.score_kicker }}</p>
+        <h2 class="h2" data-reveal>{{ ui.score_heading }}</h2>
+      </div>
+      <a class="btn btn--ink" href="{{ score.url }}" download data-reveal>
+        {{ icon.download() }}PDF · {{ score.size_bytes|megabytes(language) }} {{ ui.megabytes }}
+      </a>
+    </header>
+
+    <div class="sv" id="score-viewer" data-reveal>
+      <div class="sv__chips" role="group" aria-label="{{ ui.score_chips_label }}">
+        {% for piece in pieces|selectattr('start_page')|sort(attribute='start_page') %}
+        <button type="button" class="chip" data-goto-page="{{ piece.start_page }}" data-from="{{ piece.start_page }}" data-to="{{ piece.end_page }}">
+          <b>{{ '%02d' % piece.number }}</b>{{ piece.title }}
+        </button>
+        {% endfor %}
+        {% if score.parts_first_page %}
+        <button type="button" class="chip chip--parts" data-goto-page="{{ score.parts_first_page }}" data-from="{{ score.parts_first_page }}" data-to="{{ score.parts_last_page }}">
+          {{ ui.parts_chip }}
+        </button>
+        {% endif %}
+      </div>
+
+      <div class="sv__stage">
+        <button type="button" class="sv__arrow sv__arrow--prev" data-previous aria-label="{{ ui.previous }}">{{ icon.arrow_left() }}</button>
+        <div class="sv__track" tabindex="0" role="region" aria-label="{{ ui.score_heading }}">
+          {% for page in score.pages %}
+          <figure class="sv__pg">
+            <button type="button" class="sv__zoom" aria-label="{{ ui.zoom }}: {{ ui.page }} {{ page.number }}">
+              <img src="{{ page.small_url }}" data-large="{{ page.large_url }}" width="{{ page.width }}" height="{{ page.height }}" loading="lazy" decoding="async" alt="{{ ui.page }} {{ page.number }}">
+            </button>
+            <figcaption>{{ page.number }}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+        <button type="button" class="sv__arrow sv__arrow--next" data-next aria-label="{{ ui.next }}">{{ icon.arrow_right() }}</button>
+      </div>
+
+      <div class="sv__bar">
+        <span class="sv__count" aria-live="polite">{{ ui.page }} <b data-current-page>1</b> {{ ui.of }} {{ score.page_count }}</span>
+        <input class="sv__range" type="range" min="1" max="{{ score.page_count }}" value="1" aria-label="{{ ui.page }}">
+      </div>
+    </div>
+
+  </div>
+</section>

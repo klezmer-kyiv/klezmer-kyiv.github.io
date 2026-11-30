@@ -1,0 +1,41 @@
+{#
+  Значки сайту як макроси Jinja, щоб не повторювати SVG у шаблонах.
+  Використання:  {% import "widgets/icons.html" as icon %} … {{ icon.play() }}
+  Усі значки декоративні (aria-hidden): підпис несе кнопка або посилання, в якому значок стоїть.
+#}
+
+{% macro note() %}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V4l11-2v12.5a3 3 0 1 1-2-2.83V5.4L9 6.67z" fill="currentColor"/></svg>
+{%- endmacro %}
+
+{% macro play(class="") %}
+<svg{% if class %} class="{{ class }}"{% endif %} viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+{%- endmacro %}
+
+{% macro pause(class="") %}
+<svg{% if class %} class="{{ class }}"{% endif %} viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+{%- endmacro %}
+
+{% macro book() %}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.3 9 4.3 12 6c3-1.7 5.5-1.7 8-.5v13c-2.5-1.2-5-1.2-8 .5-3-1.7-5.5-1.7-8-.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.6"/></svg>
+{%- endmacro %}
+
+{% macro download() %}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
+
+{% macro arrow_left() %}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+{%- endmacro %}
+
+{% macro arrow_right() %}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+{%- endmacro %}
+
+{% macro close() %}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6"/></svg>
+{%- endmacro %}
+
+{% macro send() %}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
